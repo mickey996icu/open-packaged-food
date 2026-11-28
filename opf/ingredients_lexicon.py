@@ -27,7 +27,7 @@ INLINE_QUALIFIER_RE = re.compile(
 )
 
 HEADER_PREFIX_RE = re.compile(
-    r"^(?:配料表|配料|成分|成份|原料与辅料|原料與輔料|原材料名|原材料|原料|원재료명\s*및\s*함량|원재료명|원재료|성분명|ramuan|bahan-bahan|kandungan|composition|ingredients|ingr[eé]dients|zutaten|ingredientes|ingredienti|made\s+from)\s*[：:]",
+    r"^(?:配料表|配料|成分|成份|原料与辅料|原料與輔料|原材料名|原材料|原料|원재료명\s*및\s*함량|원재료명|원재료|성분명|ramuan|bahan-bahan|kandungan|composition|composi[çc][ãa]o|ingredients|ingr[eé]dients|zutaten|ingredientes|ingredienti|made\s+from)\s*[：:]",
     re.IGNORECASE,
 )
 
@@ -312,6 +312,54 @@ FUNCTIONAL_CLASS_TERMS = {
     "humektan",
     "kondisioner makanan",
     "kondisioner makanan yang dibenarkan",
+    # Portuguese / ANVISA (pt)
+    "acidulante",
+    "acidulantes",
+    "regulador de acidez",
+    "reguladores de acidez",
+    "antioxidante",
+    "antioxidantes",
+    "aromatizante",
+    "aromatizantes",
+    "aroma",
+    "aromas",
+    "aroma artificial",
+    "aroma natural",
+    "aroma idêntico ao natural",
+    "conservador",
+    "conservadores",
+    "conservante",
+    "conservantes",
+    "corante",
+    "corantes",
+    "corante artificial",
+    "corantes artificiais",
+    "corante natural",
+    "corante inorgânico",
+    "edulcorante",
+    "edulcorantes",
+    "emulsificante",
+    "emulsificantes",
+    "espessante",
+    "espessantes",
+    "estabilizante",
+    "estabilizantes",
+    "fermento químico",
+    "fermentos químicos",
+    "gelificante",
+    "gelificantes",
+    "glaceante",
+    "glaceantes",
+    "melhorador de farinha",
+    "melhoradores de farinha",
+    "realçador de sabor",
+    "realçadores de sabor",
+    "sequestrante",
+    "sequestrantes",
+    "umectante",
+    "umectantes",
+    "antiumectante",
+    "antiumectantes",
 }
 
 HAN_PREFIX_SAFE_HEADS = {
@@ -334,8 +382,8 @@ STRUCTURAL_CONNECTOR_RE = re.compile(
     r"|yang\s+dibenarkan"
     r"|of\s+which"
     r"|and\s*/\s*or"
-    r"|mengandungi|termasuk|contains|including|sebagai"
-    r"|and|or|dan|atau|serta|und|oder|et|ou|dont|contiene"
+    r"|mengandungi|termasuk|contains|including|sebagai|contém|contem|incluindo"
+    r"|and|or|dan|atau|serta|und|oder|et|ou|dont|contiene|e(?!\s*[0-9])"
     r")",
     re.IGNORECASE,
 )

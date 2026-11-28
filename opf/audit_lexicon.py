@@ -17,7 +17,8 @@ COMPANY_REG_NO_RE = re.compile(
     r"|(?:19|20)[0-9]{7}[A-Z]"
     r"|[0-9]{8}[A-Z]"
     r"|T[0-9]{2}[A-Z]{2}[0-9]{4}[A-Z]"
-    r"|(?:ABN|ACN|UEN|ROC)\b.*"
+    r"|[0-9]{2}\.[0-9]{3}\.[0-9]{3}/[0-9]{4}-[0-9]{2}"
+    r"|(?:ABN|ACN|UEN|ROC|CNPJ)\b.*"
     r"|(?:co\.?\s*reg|company\s*reg|business\s*reg)\b.*"
     r")$",
     re.IGNORECASE,
@@ -42,7 +43,7 @@ ADDR_PROVINCE_RE = re.compile(
 STREET_SUFFIX_RE = re.compile(r"^(?:东|西|南|北|中)?(?:路|街|道|巷|弄|大道)")
 TRUNCATED_SUFFIX_RE = re.compile(r"(?:省|市|县|旗|盟|自治州)$")
 NON_ADMIN_ZONE_SUFFIX_RE = re.compile(
-    r"(?:开发区|工业区|产业区|园区|厂区|保税区|试验区|功能区|聚集区|集聚区|管理区|示范区|合作区|度假区|商务区|高新区|科技区|自贸区|新区|[A-Za-z0-9]区)$"
+    r"(?:开发区|工业区|产业区|园区|厂区|保税区|试验区|功能区|聚集区|集聚区|管理区|示范区|合作区|度假区|商务区|高新区|科技区|自贸区|保护区|水源区|风景区|林区|矿区|新区|[A-Za-z0-9]区)$"
 )
 
 SEASONING_HEAD_MASK_RE = re.compile(r"[\w\u4e00-\u9fff-]*味(?:复合|複合)?(?:调味|調味)(?:料|粉|酱|醬|汁)")
@@ -59,6 +60,7 @@ REAL_SUGAR_SOURCE_RE = re.compile(
     r"|凤梨|鳳梨|菠萝|菠蘿|苹果|蘋果|芒果|水蜜桃|黄桃|黃桃|白桃|石榴|香蕉|百香果|西番莲|荔枝|龙眼|龍眼|桂圆|桂圓|猕猴桃|獼猴桃|奇异果|奇異果|山楂|无花果|無花果|桑葚|樱桃|櫻桃|西梅|乌梅|李梅|杨梅|楊梅|柑橘|蜜橘|沃柑|甜橙|脐橙|葡萄|哈密瓜|甜瓜|西瓜"
     r"|설탕|백설탕|흑설탕|황설탕|원당|사탕수수당|과당|액상과당|포도당|맥아당|유당|물엿|조청|시럽|올리고당|벌꿀|꿀|과즙|농축액|퓨레|우유|원유|분유|연유|유청"
     r"|\bsugar\b|\bsucrose\b|\bfructose\b|\bglucose\b|\bsyrup\b|\bhoney\b|\blactose\b|\bmilk\b|\bwhey\b|\bjuice\b|\bpuree\b|\bconcentrate\b|\bdate\b|\bpineapple\b|\bmango\b|\bapple\b|\bpomegranate\b|\bbanana\b|\bpeach\b|\bpear\b|\bgrape\b"
+    r"|\baçúcar\b|\bacucar\b|\bsacarose\b|\bxarope\b|\bglicose\b|\bfrutose\b|\bmel\b|\blactose\b|\bleite\b|\bsuco\b|\bpolpa\b"
     r"|\bgula\b|\bsirap\b|\bmadu\b|\bglukosa\b|\bfruktosa\b|\blaktosa\b|\bsusu\b|\bdadih\b|\bjus\b|\bpuri\b|\bkurma\b|\bnanas\b|\bmangga\b|\bepal\b|\bdelima\b|\bpisang\b)",
     re.IGNORECASE,
 )
@@ -79,6 +81,7 @@ NUTRITION_CLAIM_RE = re.compile(
 PRECAUTIONARY_ALLERGEN_SPLIT_RE = re.compile(
     r"(?:可能含|或含|此生产线|本生产线|同生产线|共线|生产设备|车间也|工廠亦|此生產線|本生產線|可能含有"
     r"|\bmay\s+contain\b|\bproduced\s+in\s+a\s+facility\b|\bmanufactured\s+on\b|\bshared\s+equipment\b"
+    r"|\bpode\s+conter\b|\bpuede\s+contener\b|\bpeut\s+contenir\b|\bkann\s+spuren\b"
     r"|\bmungkin\s+mengandungi\b|\bdiproses\s+di\s+fasiliti\b"
     r"|이\s*제품은.*시설에서|혼입\s*가능)",
     re.IGNORECASE,
@@ -91,7 +94,13 @@ COMPOUND_ALLERGEN_CARRIER_RE = re.compile(
     r"|香精|香料|麦芽糊精|麥芽糊精|磷脂|起酥油|人造黄油|人造奶油|玛琪琳|植脂末|奶精|明胶|明膠"
     r"|\bsoy\s+sauce\b|\boyster\s+sauce\b|\bseasoning\b|\bflavouring\b|\bflavoring\b|\bflavour\b|\bflavor\b"
     r"|\bbouillon\b|\bstock\b|\bshortening\b|\bmargarine\b|\bgelatin\b|\bgelatine\b|\blecithin\b"
+    r"|\bmolho\s+de\s+soja\b|\baromatizante\b|\baromatizantes\b|\bgelatina\b|\bmargarina\b"
     r"|\bkicap\b|\bsos\s+tiram\b|\bperencah\b|\bperisa\b|간장|된장|고추장|복합조미식품|향료)",
+    re.IGNORECASE,
+)
+
+BR_SIMPLIFIED_PANEL_CLAIM_RE = re.compile(
+    r"n[ãa]o\s+cont[ée]m\s+quantidades?\s+significativas?\s+de",
     re.IGNORECASE,
 )
 
@@ -129,6 +138,10 @@ REGIONAL_NO_INS_ADDITIVES: frozenset[str] = frozenset(
         "artificial flavour",
         "perisa",
         "bahan perisa",
+        "aromatizante",
+        "aromatizantes",
+        "aroma",
+        "aromas",
     )
 )
 

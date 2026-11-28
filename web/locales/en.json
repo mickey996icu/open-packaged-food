@@ -339,7 +339,8 @@
     "beef": "Beef",
     "chicken": "Chicken",
     "peach": "Peach",
-    "tomato": "Tomato"
+    "tomato": "Tomato",
+    "natural_latex": "Natural latex"
   },
   "roles": {
     "brand_owner": "Brand Owner",

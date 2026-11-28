@@ -339,7 +339,8 @@
     "beef": "Vacuno / Res",
     "chicken": "Pollo",
     "peach": "Melocotón / Durazno",
-    "tomato": "Tomate"
+    "tomato": "Tomate",
+    "natural_latex": "Látex natural"
   },
   "roles": {
     "brand_owner": "Titular de marca",

@@ -339,7 +339,8 @@
     "beef": "Bœuf",
     "chicken": "Poulet",
     "peach": "Pêche",
-    "tomato": "Tomate"
+    "tomato": "Tomate",
+    "natural_latex": "Latex naturel"
   },
   "roles": {
     "brand_owner": "Propriétaire de la marque",

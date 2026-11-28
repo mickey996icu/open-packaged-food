@@ -339,7 +339,8 @@
     "beef": "Manzo / Bovino",
     "chicken": "Pollo",
     "peach": "Pesca",
-    "tomato": "Pomodoro"
+    "tomato": "Pomodoro",
+    "natural_latex": "Lattice naturale"
   },
   "roles": {
     "brand_owner": "Titolare del marchio",

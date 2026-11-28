@@ -1,6 +1,6 @@
 {
   "version": "0.3",
-  "source": "Codex Alimentarius CXG 36-1989 (INS), China GB 2760-2024, HK Cap. 132, FSANZ Schedule 8, EU Regulation 1333/2008 & Japan Food Sanitation Act",
+  "source": "Codex Alimentarius CXG 36-1989 (INS), China GB 2760-2024, HK Cap. 132, FSANZ Schedule 8, EU Regulation 1333/2008 & Japan Food Sanitation Act & Brazil ANVISA IN 211/2023",
   "additives": {
     "100(i)": {
       "ins": "100(i)",
@@ -43,6 +43,10 @@
         ],
         "ms": [
           "kurkumin"
+        ],
+        "pt": [
+          "Curcumina",
+          "Cúrcuma"
         ]
       }
     },
@@ -87,6 +91,10 @@
         ],
         "ms": [
           "tartrazin"
+        ],
+        "pt": [
+          "Tartrazina",
+          "Amarelo tartrazina"
         ]
       }
     },
@@ -129,6 +137,10 @@
         ],
         "ms": [
           "kuning senja fcf"
+        ],
+        "pt": [
+          "Amarelo crepúsculo",
+          "Amarelo crepúsculo FCF"
         ]
       }
     },
@@ -180,6 +192,11 @@
         "ms": [
           "karmin",
           "kokineal"
+        ],
+        "pt": [
+          "Carmim",
+          "Cochonilha",
+          "Ácido carmínico"
         ]
       }
     },
@@ -209,6 +226,10 @@
         ],
         "ms": [
           "amaran"
+        ],
+        "pt": [
+          "Amaranto",
+          "Bordeaux S"
         ]
       }
     },
@@ -253,6 +274,9 @@
         ],
         "ms": [
           "ponceau 4r"
+        ],
+        "pt": [
+          "Ponceau 4R"
         ]
       }
     },
@@ -283,6 +307,9 @@
         ],
         "ms": [
           "eritrosin"
+        ],
+        "pt": [
+          "Eritrosina"
         ]
       }
     },
@@ -325,6 +352,10 @@
         ],
         "ms": [
           "merah allura ac"
+        ],
+        "pt": [
+          "Vermelho 40",
+          "Vermelho allura AC"
         ]
       }
     },
@@ -356,6 +387,10 @@
         ],
         "ms": [
           "indigotin"
+        ],
+        "pt": [
+          "Indigotina",
+          "Carmim de índigo"
         ]
       }
     },
@@ -398,6 +433,10 @@
         ],
         "ms": [
           "biru berlian fcf"
+        ],
+        "pt": [
+          "Azul brilhante",
+          "Azul brilhante FCF"
         ]
       }
     },
@@ -478,6 +517,10 @@
         "ms": [
           "warna karamel",
           "karamel"
+        ],
+        "pt": [
+          "Corante caramelo I",
+          "Caramelo simples"
         ]
       }
     },
@@ -504,6 +547,10 @@
         ],
         "ms": [
           "karamel ammonia"
+        ],
+        "pt": [
+          "Corante caramelo III",
+          "Caramelo processo amônia"
         ]
       }
     },
@@ -531,6 +578,10 @@
         ],
         "ms": [
           "karamel sulfit ammonia"
+        ],
+        "pt": [
+          "Corante caramelo IV",
+          "Caramelo IV"
         ]
       }
     },
@@ -605,6 +656,10 @@
         ],
         "ms": [
           "beta-karotena"
+        ],
+        "pt": [
+          "Betacaroteno",
+          "Carotenos"
         ]
       }
     },
@@ -635,6 +690,10 @@
         "ms": [
           "ekstrak anato",
           "anato"
+        ],
+        "pt": [
+          "Urucum",
+          "Extrato de urucum"
         ]
       }
     },
@@ -659,6 +718,9 @@
         ],
         "ms": [
           "biksin"
+        ],
+        "pt": [
+          "Bixina"
         ]
       }
     },
@@ -685,6 +747,9 @@
         ],
         "ms": [
           "norbiksin"
+        ],
+        "pt": [
+          "Norbixina"
         ]
       }
     },
@@ -739,6 +804,10 @@
         ],
         "ms": [
           "ekstrak paprika"
+        ],
+        "pt": [
+          "Páprica",
+          "Oleorresina de páprica"
         ]
       }
     },
@@ -770,6 +839,9 @@
         ],
         "ms": [
           "likopena"
+        ],
+        "pt": [
+          "Licopeno"
         ]
       }
     },
@@ -799,6 +871,10 @@
         ],
         "ms": [
           "merah bit"
+        ],
+        "pt": [
+          "Vermelho de beterraba",
+          "Betanina"
         ]
       }
     },
@@ -830,6 +906,9 @@
         ],
         "ms": [
           "antosianin"
+        ],
+        "pt": [
+          "Antocianinas"
         ]
       }
     },
@@ -919,6 +998,9 @@
         ],
         "ms": [
           "kalsium karbonat"
+        ],
+        "pt": [
+          "Carbonato de cálcio"
         ]
       }
     },
@@ -947,6 +1029,9 @@
         ],
         "ms": [
           "titanium dioksida"
+        ],
+        "pt": [
+          "Dióxido de titânio"
         ]
       }
     },
@@ -988,6 +1073,9 @@
         ],
         "ms": [
           "asid sorbik"
+        ],
+        "pt": [
+          "Ácido sórbico"
         ]
       }
     },
@@ -1031,6 +1119,9 @@
         ],
         "ms": [
           "kalium sorbat"
+        ],
+        "pt": [
+          "Sorbato de potássio"
         ]
       }
     },
@@ -1073,6 +1164,9 @@
         ],
         "ms": [
           "natrium benzoat"
+        ],
+        "pt": [
+          "Benzoato de sódio"
         ]
       }
     },
@@ -1119,6 +1213,9 @@
         ],
         "ms": [
           "natrium metabisulfit"
+        ],
+        "pt": [
+          "Metabissulfito de sódio"
         ]
       }
     },
@@ -1244,6 +1341,9 @@
         ],
         "ms": [
           "natrium nitrit"
+        ],
+        "pt": [
+          "Nitrito de sódio"
         ]
       }
     },
@@ -1289,6 +1389,9 @@
         ],
         "ms": [
           "asid asetik"
+        ],
+        "pt": [
+          "Ácido acético"
         ]
       }
     },
@@ -1422,6 +1525,10 @@
         ],
         "ms": [
           "asid laktik"
+        ],
+        "pt": [
+          "Ácido lático",
+          "Ácido láctico"
         ]
       }
     },
@@ -1492,6 +1599,9 @@
         ],
         "ms": [
           "kalsium propionat"
+        ],
+        "pt": [
+          "Propionato de cálcio"
         ]
       }
     },
@@ -1536,6 +1646,10 @@
         ],
         "ms": [
           "karbon dioksida"
+        ],
+        "pt": [
+          "Dióxido de carbono",
+          "Gás carbônico"
         ]
       }
     },
@@ -1583,6 +1697,9 @@
         ],
         "ms": [
           "asid malik"
+        ],
+        "pt": [
+          "Ácido málico"
         ]
       }
     },
@@ -1641,6 +1758,9 @@
         "ms": [
           "asid askorbik",
           "vitamin c"
+        ],
+        "pt": [
+          "Ácido ascórbico"
         ]
       }
     },
@@ -1685,6 +1805,9 @@
         ],
         "ms": [
           "natrium askorbat"
+        ],
+        "pt": [
+          "Ascorbato de sódio"
         ]
       }
     },
@@ -1742,6 +1865,10 @@
         "ms": [
           "alfa-tokoferol",
           "tokoferol"
+        ],
+        "pt": [
+          "Tocoferol",
+          "Alfa-tocoferol"
         ]
       }
     },
@@ -1971,6 +2098,10 @@
         "ms": [
           "lesitin",
           "lesitin soya"
+        ],
+        "pt": [
+          "Lecitina",
+          "Lecitinas"
         ]
       }
     },
@@ -2148,6 +2279,9 @@
         ],
         "ms": [
           "asid sitrik"
+        ],
+        "pt": [
+          "Ácido cítrico"
         ]
       }
     },
@@ -2199,6 +2333,10 @@
         "ms": [
           "trinatrium sitrat",
           "natrium sitrat"
+        ],
+        "pt": [
+          "Citrato de sódio",
+          "Citrato trissódico"
         ]
       }
     },
@@ -2229,6 +2367,9 @@
         ],
         "ms": [
           "asid tartarik"
+        ],
+        "pt": [
+          "Ácido tartárico"
         ]
       }
     },
@@ -2269,6 +2410,9 @@
         ],
         "ms": [
           "asid fosforik"
+        ],
+        "pt": [
+          "Ácido fosfórico"
         ]
       }
     },
@@ -2309,6 +2453,9 @@
         ],
         "ms": [
           "natrium fosfat"
+        ],
+        "pt": [
+          "Fosfato de sódio"
         ]
       }
     },
@@ -2394,6 +2541,9 @@
         ],
         "ja": [
           "リン酸二カリウム"
+        ],
+        "pt": [
+          "Fosfato dipotássico"
         ]
       }
     },
@@ -2476,6 +2626,9 @@
       "names": {
         "ja": [
           "リン酸三カルシウム"
+        ],
+        "pt": [
+          "Fosfato tricálcico"
         ]
       }
     },
@@ -2552,6 +2705,9 @@
         ],
         "ms": [
           "natrium alginat"
+        ],
+        "pt": [
+          "Alginato de sódio"
         ]
       }
     },
@@ -2597,6 +2753,10 @@
         "ms": [
           "agar-agar",
           "agar"
+        ],
+        "pt": [
+          "Ágar",
+          "Ágar-ágar"
         ]
       }
     },
@@ -2640,6 +2800,9 @@
         ],
         "ms": [
           "karagenan"
+        ],
+        "pt": [
+          "Carragena"
         ]
       }
     },
@@ -2685,6 +2848,10 @@
         ],
         "ms": [
           "gam kacang lokus"
+        ],
+        "pt": [
+          "Goma jataí",
+          "Goma locusta"
         ]
       }
     },
@@ -2727,6 +2894,9 @@
         ],
         "ms": [
           "gam guar"
+        ],
+        "pt": [
+          "Goma guar"
         ]
       }
     },
@@ -2771,6 +2941,10 @@
         ],
         "ms": [
           "gam arab"
+        ],
+        "pt": [
+          "Goma arábica",
+          "Goma acácia"
         ]
       }
     },
@@ -2815,6 +2989,9 @@
         ],
         "ms": [
           "gam xantan"
+        ],
+        "pt": [
+          "Goma xantana"
         ]
       }
     },
@@ -2857,6 +3034,9 @@
         ],
         "ms": [
           "gam gelan"
+        ],
+        "pt": [
+          "Goma gelana"
         ]
       }
     },
@@ -2908,6 +3088,10 @@
         ],
         "ms": [
           "sorbitol"
+        ],
+        "pt": [
+          "Sorbitol",
+          "Xarope de sorbitol"
         ]
       }
     },
@@ -2954,6 +3138,10 @@
         "ms": [
           "gliserol",
           "gliserin"
+        ],
+        "pt": [
+          "Glicerol",
+          "Glicerina"
         ]
       }
     },
@@ -3001,6 +3189,10 @@
         ],
         "ms": [
           "pektin"
+        ],
+        "pt": [
+          "Pectina",
+          "Pectinas"
         ]
       }
     },
@@ -3075,6 +3267,9 @@
         ],
         "ms": [
           "dinatrium difosfat"
+        ],
+        "pt": [
+          "Pirofosfato ácido de sódio"
         ]
       }
     },
@@ -3124,6 +3319,9 @@
         ],
         "ms": [
           "pentanatrium trifosfat"
+        ],
+        "pt": [
+          "Tripolifosfato de sódio"
         ]
       }
     },
@@ -3189,6 +3387,9 @@
         ],
         "ms": [
           "selulosa mikrokristalin"
+        ],
+        "pt": [
+          "Celulose microcristalina"
         ]
       }
     },
@@ -3235,6 +3436,10 @@
         ],
         "ms": [
           "natrium karboksimetil selulosa"
+        ],
+        "pt": [
+          "Carboximetilcelulose sódica",
+          "Goma celulose"
         ]
       }
     },
@@ -3283,6 +3488,9 @@
         ],
         "ms": [
           "mono- dan digliserida asid lemak"
+        ],
+        "pt": [
+          "Mono e diglicerídeos de ácidos graxos"
         ]
       }
     },
@@ -3373,6 +3581,9 @@
         "ms": [
           "poligliserol polirisinoleat",
           "pgpr"
+        ],
+        "pt": [
+          "Polirricinoleato de poliglicerol"
         ]
       }
     },
@@ -3405,6 +3616,9 @@
         ],
         "ms": [
           "natrium stearoil laktilat"
+        ],
+        "pt": [
+          "Estearoil-2-lactil lactato de sódio"
         ]
       }
     },
@@ -3550,6 +3764,9 @@
         "ms": [
           "natrium hidrogen karbonat",
           "natrium bikarbonat"
+        ],
+        "pt": [
+          "Bicarbonato de sódio"
         ]
       }
     },
@@ -3595,6 +3812,9 @@
         "ms": [
           "amonium hidrogen karbonat",
           "amonium bikarbonat"
+        ],
+        "pt": [
+          "Bicarbonato de amônio"
         ]
       }
     },
@@ -3654,6 +3874,9 @@
         ],
         "ms": [
           "kalsium klorida"
+        ],
+        "pt": [
+          "Cloreto de cálcio"
         ]
       }
     },
@@ -3757,6 +3980,9 @@
         ],
         "ms": [
           "silikon dioksida"
+        ],
+        "pt": [
+          "Dióxido de silício"
         ]
       }
     },
@@ -3838,6 +4064,9 @@
         "ms": [
           "mononatrium glutamat",
           "msg"
+        ],
+        "pt": [
+          "Glutamato monossódico"
         ]
       }
     },
@@ -3869,6 +4098,9 @@
         ],
         "ms": [
           "dinatrium 5'-guanilat"
+        ],
+        "pt": [
+          "Inosinato dissódico"
         ]
       }
     },
@@ -3900,6 +4132,9 @@
         ],
         "ms": [
           "dinatrium 5'-inosinat"
+        ],
+        "pt": [
+          "Guanilato dissódico"
         ]
       }
     },
@@ -3931,6 +4166,9 @@
         ],
         "ms": [
           "dinatrium 5'-ribonukleotida"
+        ],
+        "pt": [
+          "5'-ribonucleotídeo dissódico"
         ]
       }
     },
@@ -4040,6 +4278,9 @@
         ],
         "ms": [
           "lilin lebah"
+        ],
+        "pt": [
+          "Cera de abelha"
         ]
       }
     },
@@ -4069,6 +4310,9 @@
         ],
         "ms": [
           "lilin karnauba"
+        ],
+        "pt": [
+          "Cera de carnaúba"
         ]
       }
     },
@@ -4099,6 +4343,9 @@
         ],
         "ms": [
           "syelak"
+        ],
+        "pt": [
+          "Goma-laca"
         ]
       }
     },
@@ -4144,6 +4391,9 @@
         ],
         "ms": [
           "asesulfam kalium"
+        ],
+        "pt": [
+          "Acessulfame de potássio"
         ]
       }
     },
@@ -4191,6 +4441,9 @@
         ],
         "ms": [
           "aspartam"
+        ],
+        "pt": [
+          "Aspartame"
         ]
       }
     },
@@ -4238,6 +4491,9 @@
         "ms": [
           "siklamat",
           "natrium siklamat"
+        ],
+        "pt": [
+          "Ciclamato de sódio"
         ]
       }
     },
@@ -4284,6 +4540,9 @@
         "ms": [
           "sakarin",
           "natrium sakarin"
+        ],
+        "pt": [
+          "Sacarina sódica"
         ]
       }
     },
@@ -4325,6 +4584,9 @@
         ],
         "ms": [
           "sukralosa"
+        ],
+        "pt": [
+          "Sucralose"
         ]
       }
     },
@@ -4341,6 +4603,10 @@
         ],
         "zh-Hant": [
           "甜菊糖苷(通用)"
+        ],
+        "pt": [
+          "Glicosídeos de esteviol",
+          "Estévia"
         ]
       }
     },
@@ -4462,6 +4728,10 @@
         ],
         "ms": [
           "maltitol"
+        ],
+        "pt": [
+          "Maltitol",
+          "Xarope de maltitol"
         ]
       }
     },
@@ -4503,6 +4773,9 @@
         ],
         "ms": [
           "xilitol"
+        ],
+        "pt": [
+          "Xilitol"
         ]
       }
     },
@@ -4544,6 +4817,9 @@
         ],
         "ms": [
           "eritritol"
+        ],
+        "pt": [
+          "Eritritol"
         ]
       }
     },
@@ -4573,6 +4849,9 @@
         ],
         "ms": [
           "polidekstrosa"
+        ],
+        "pt": [
+          "Polidextrose"
         ]
       }
     },
@@ -4702,6 +4981,9 @@
         ],
         "ms": [
           "dikanji adipat terasetil"
+        ],
+        "pt": [
+          "Adipato de diamido acetilado"
         ]
       }
     },
@@ -4754,6 +5036,9 @@
         ],
         "ms": [
           "hidroksipropil dikanji fosfat"
+        ],
+        "pt": [
+          "Fosfato de diamido hidroxipropilado"
         ]
       }
     },

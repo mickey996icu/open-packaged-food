@@ -54,6 +54,11 @@
         "ms": [
           "Tenaga",
           "Kalori"
+        ],
+        "pt": [
+          "Valor energético",
+          "Energia",
+          "Calorias"
         ]
       }
     },
@@ -95,6 +100,10 @@
         ],
         "ms": [
           "Protein"
+        ],
+        "pt": [
+          "Proteínas",
+          "Proteína"
         ]
       }
     },
@@ -141,6 +150,10 @@
         "ms": [
           "Jumlah Lemak",
           "Lemak"
+        ],
+        "pt": [
+          "Gorduras totais",
+          "Lipídios"
         ]
       }
     },
@@ -189,6 +202,10 @@
         "ms": [
           "Lemak Tepu",
           "Asid Lemak Tepu"
+        ],
+        "pt": [
+          "Gorduras saturadas",
+          "Ácidos graxos saturados"
         ]
       }
     },
@@ -233,6 +250,10 @@
         "ms": [
           "Lemak Trans",
           "Asid Lemak Trans"
+        ],
+        "pt": [
+          "Gorduras trans",
+          "Ácidos graxos trans"
         ]
       }
     },
@@ -276,6 +297,9 @@
         ],
         "ms": [
           "Lemak Monotaktepu"
+        ],
+        "pt": [
+          "Gorduras monoinsaturadas"
         ]
       }
     },
@@ -319,6 +343,10 @@
         ],
         "ms": [
           "Lemak Politaktepu"
+        ],
+        "pt": [
+          "Gorduras poli-insaturadas",
+          "Gorduras poliinsaturadas"
         ]
       }
     },
@@ -359,6 +387,9 @@
         ],
         "ms": [
           "Kolesterol"
+        ],
+        "pt": [
+          "Colesterol"
         ]
       }
     },
@@ -403,6 +434,10 @@
         "ms": [
           "Karbohidrat",
           "Karbohidrat Tersedia"
+        ],
+        "pt": [
+          "Carboidratos disponíveis",
+          "Hidratos de carbono"
         ]
       }
     },
@@ -443,6 +478,10 @@
         ],
         "ms": [
           "Jumlah Karbohidrat"
+        ],
+        "pt": [
+          "Carboidratos",
+          "Carboidratos totais"
         ]
       }
     },
@@ -492,6 +531,10 @@
         "ms": [
           "Jumlah Gula",
           "Gula"
+        ],
+        "pt": [
+          "Açúcares totais",
+          "Açúcares"
         ]
       }
     },
@@ -531,6 +574,9 @@
         ],
         "ms": [
           "Gula Tambahan"
+        ],
+        "pt": [
+          "Açúcares adicionados"
         ]
       }
     },
@@ -576,6 +622,10 @@
         "ms": [
           "Alkohol Gula",
           "Poliol"
+        ],
+        "pt": [
+          "Polióis",
+          "Álcoois de açúcar"
         ]
       }
     },
@@ -617,6 +667,9 @@
         ],
         "ms": [
           "Kanji"
+        ],
+        "pt": [
+          "Amido"
         ]
       }
     },
@@ -661,6 +714,10 @@
           "Serabut Diet",
           "Serat Diet",
           "Gentian Diet"
+        ],
+        "pt": [
+          "Fibras alimentares",
+          "Fibra alimentar"
         ]
       }
     },
@@ -701,6 +758,9 @@
         ],
         "ms": [
           "Natrium"
+        ],
+        "pt": [
+          "Sódio"
         ]
       }
     },
@@ -744,6 +804,9 @@
         ],
         "ms": [
           "Garam"
+        ],
+        "pt": [
+          "Sal"
         ]
       }
     },
@@ -784,6 +847,9 @@
         ],
         "ms": [
           "Kalsium"
+        ],
+        "pt": [
+          "Cálcio"
         ]
       }
     },
@@ -825,6 +891,9 @@
         "ms": [
           "Zat Besi",
           "Besi"
+        ],
+        "pt": [
+          "Ferro"
         ]
       }
     },
@@ -865,6 +934,9 @@
         ],
         "ms": [
           "Kalium"
+        ],
+        "pt": [
+          "Potássio"
         ]
       }
     },
@@ -907,6 +979,9 @@
         ],
         "ms": [
           "Vitamin A"
+        ],
+        "pt": [
+          "Vitamina A"
         ]
       }
     },
@@ -949,6 +1024,9 @@
         ],
         "ms": [
           "Vitamin C"
+        ],
+        "pt": [
+          "Vitamina C"
         ]
       }
     },
@@ -991,6 +1069,9 @@
         ],
         "ms": [
           "Vitamin D"
+        ],
+        "pt": [
+          "Vitamina D"
         ]
       }
     }

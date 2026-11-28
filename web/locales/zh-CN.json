@@ -339,7 +339,8 @@
     "beef": "牛肉",
     "chicken": "鸡肉",
     "peach": "桃",
-    "tomato": "番茄"
+    "tomato": "番茄",
+    "natural_latex": "天然乳胶"
   },
   "roles": {
     "brand_owner": "品牌方",

@@ -339,7 +339,8 @@
     "beef": "Rindfleisch",
     "chicken": "Hühnerfleisch",
     "peach": "Pfirsich",
-    "tomato": "Tomate"
+    "tomato": "Tomate",
+    "natural_latex": "Naturlatex"
   },
   "roles": {
     "brand_owner": "Markeninhaber",

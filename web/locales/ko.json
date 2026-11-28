@@ -339,7 +339,8 @@
     "peach": "복숭아",
     "tomato": "토마토",
     "soy": "대두",
-    "wheat": "밀"
+    "wheat": "밀",
+    "natural_latex": "천연라텍스"
   },
   "roles": {
     "brand_owner": "브랜드 소유사",

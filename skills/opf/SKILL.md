@@ -20,6 +20,7 @@ description: Queries, verifies, disambiguates, and contributes industrial packag
 | **SG** (Singapore) | `SG/SFA-FR` | `en`, `zh-Hans`, `ms` | `en`, `zh-CN` |
 | **MY** (Malaysia) | `MY/MOH-R18B` | `ms`, `en`, `zh-Hans` | `en`, `zh-CN` |
 | **KR** (South Korea) | `KR/MFDS-2024` | `ko` | `ko` (한국어) |
+| **BR** (Brazil) | `BR/ANVISA-429` | `pt` | `pt` (Português) |
 | **AU / NZ** (Australia & New Zealand) | `AU/FSANZ-1.2.8` *(use `track: "AU/default"` or `"NZ/default"`)* | `en` | `en` (English) |
 | **US** (United States) | `US/FDA-NLEA` | `en` | `en` (English) |
 | **JP** (Japan) | `JP/CAA-2015` | `ja` | `ja` (日本語) |
@@ -112,6 +113,7 @@ Start from the minimal `v0.3` draft template [examples/draft.minimal.json](./exa
   - **Singapore (`SG/SFA-FR`)**: Use `"SG/SFA-FR"` on `track: "SG/default"` for Singapore-market labels (English / Chinese / Malay). Under SFA Food Regulations, general prepackaged foods without nutrition/health claims (excluding Nutri-Grade C/D beverages and fortified foods) are not required to print an NIP—use `salt_vinegar_spices` (for spice packs) or `general_unclaimed_exempt` when no panel is printed.
   - **Malaysia (`MY/MOH-R18B`)**: Use `"MY/MOH-R18B"` on `track: "MY/default"` for Malaysian domestic labels (Food Regulations 1985 Reg. 18B mandatory 1+5: `energy`, `protein`, `fat_total`, `carbs_available` [or `carbs_total`], `sugars_total`, `sodium`, often alongside Bahasa Malaysia `Ramuan:` ingredients).
   - **South Korea (`KR/MFDS-2024`)**: Use `"KR/MFDS-2024"` on `track: "KR/default"` for Korean MFDS labels (9 mandatory nutrients: `energy`, `sodium`, `carbs_total`, `sugars_total`, `fat_total`, `fat_trans` [`<0.2g` zero bound], `fat_saturated`, `cholesterol`, `protein`, plus Korean statutory allergens including `pork`, `beef`, `chicken`, `peach`, `tomato`, `buckwheat`, `molluscs`, etc.).
+  - **Brazil (`BR/ANVISA-429`)**: Use `"BR/ANVISA-429"` on `track: "BR/default"` for Brazilian ANVISA RDC nº 429/2020 & IN nº 75/2020 labels (`pt` `Ingredientes:`, mandatory `100g`/`100ml` column with `energy`, `carbs_total`, `sugars_total`, `sugars_added`, `protein`, `fat_total`, `fat_saturated`, `fat_trans` [`<0.1g` zero bound], `dietary_fiber`, `sodium`, front-of-pack `ALTO EM ...` lupas in `claims_text`, simplified-declaration footnotes *"Não contém quantidades significativas de..."*, and ANVISA allergens `ALÉRGICOS: CONTÉM ...` / `PODE CONTER ...` including `natural_latex`; keep Brazilian `CNPJ` tax numbers inside `parties[].name` rather than `license`).
   - **Australia & New Zealand (`AU/FSANZ-1.2.8`)**: FSANZ Standard 1.2.8 requires dual columns (`Per Serving` and `Per 100g`/`100mL`) with 1+6 rows (`energy` in `kJ`, `protein`, `fat_total`, `fat_saturated`, `carbs_available` [excluding fibre], `sugars_total`, `sodium` in `mg`; DI reference energy is `8700 kJ`). Transcribe the higher-precision `100g`/`100ml` column into `core.nutrition_declared` (recording `serving_size` alongside), preserve `LESS THAN` bounds as `qualifier: "<"`, and set `track` to `"AU/default"` or `"NZ/default"`.
 - **Strictly Evidenced Cropped Text Only (Zero Un-Evidenced Claims & Optional `net_content`)**: Every recorded field (`core.net_content`, `attributes.claims_text`, `brand`, `net_content_label`) **must come strictly from the contributor's own cropped physical-package photos**—**NEVER** upload or crop merchant/e-commerce product graphics into `opf-media`, and **NEVER** guess or copy net weight from external web titles when no net-content crop is present. On bagged foods whose back label omits net weight and no front-corner text crop was taken, leave `"net_content": []` (empty array; whole-pack `per_unit` simply stays omitted while `per 100g`/`100ml` remains exact) and omit `net_content_label`.
 - **Per-Serving Panels, Multi-Bracket Qualifiers & `parties[].license` Scope**:
@@ -185,7 +187,7 @@ Pick the active submission path cleanly:
 - **Optional One-Step Automation (`uvx` + `gh` CLI)**:
   Developers who already have `uvx` and an authenticated `gh` session (`gh auth status`) may optionally use `opf pr` instead of manual `git` branching/pushing:
   ```bash
-  uvx --from git+https://github.com/mickey996icu/open-packaged-food@v0.3.4 \
+  uvx --from git+https://github.com/mickey996icu/open-packaged-food@v0.3.5 \
     opf pr --input draft.json \
     --photo nutrition_table=crop_nutrition.jpg \
     --photo ingredients_box=crop_ingredients.jpg \

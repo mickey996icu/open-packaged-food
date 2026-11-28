@@ -1,6 +1,6 @@
 {
   "version": "0.3",
-  "source": "Codex Alimentarius CXS 1-1985 & Regional Extensions (GB 7718 / HK Cap. 132W / FSANZ 1.2.3 PEAL / EU 1169/2011 Annex II / US FASTER / JP CAA)",
+  "source": "Codex Alimentarius CXS 1-1985 & Regional Extensions (GB 7718 / HK Cap. 132W / FSANZ 1.2.3 PEAL / EU 1169/2011 Annex II / US FASTER / JP CAA / BR ANVISA RDC 727/2022)",
   "allergens": {
     "gluten_cereals": {
       "codex_core": true,
@@ -14,7 +14,8 @@
         "JP",
         "SG",
         "MY",
-        "KR"
+        "KR",
+        "BR"
       ],
       "keywords": {
         "zh-Hans": [
@@ -141,6 +142,17 @@
           "oat",
           "rai",
           "malt"
+        ],
+        "pt": [
+          "trigo",
+          "farinha de trigo",
+          "centeio",
+          "cevada",
+          "malte de cevada",
+          "aveia",
+          "triticale",
+          "glúten",
+          "gluten"
         ]
       },
       "exclude_keywords": {
@@ -222,6 +234,18 @@
         "ms": [
           "gandum kuda",
           "maltodekstrin"
+        ],
+        "pt": [
+          "não contém glúten",
+          "nao contem gluten",
+          "sem glúten",
+          "sem gluten",
+          "livre de glúten",
+          "trigo sarraceno",
+          "trigo-sarraceno",
+          "maltodextrina",
+          "maltitol",
+          "isomalte"
         ]
       }
     },
@@ -237,7 +261,8 @@
         "JP",
         "SG",
         "MY",
-        "KR"
+        "KR",
+        "BR"
       ],
       "keywords": {
         "zh-Hans": [
@@ -334,6 +359,15 @@
           "ketam",
           "udang kara",
           "belacan"
+        ],
+        "pt": [
+          "crustáceos",
+          "crustáceo",
+          "camarão",
+          "caranguejo",
+          "lagosta",
+          "siri",
+          "krill"
         ]
       },
       "exclude_keywords": {
@@ -359,7 +393,8 @@
           "스파게티",
           "바게트"
         ],
-        "ms": []
+        "ms": [],
+        "pt": []
       }
     },
     "eggs": {
@@ -374,7 +409,8 @@
         "JP",
         "SG",
         "MY",
-        "KR"
+        "KR",
+        "BR"
       ],
       "keywords": {
         "zh-Hans": [
@@ -488,6 +524,15 @@
           "putih telur",
           "serbuk telur",
           "albumin"
+        ],
+        "pt": [
+          "ovo",
+          "ovos",
+          "gema de ovo",
+          "clara de ovo",
+          "albumina",
+          "ovoalbumina",
+          "lisozima"
         ]
       },
       "exclude_keywords": {
@@ -566,6 +611,9 @@
         "ko": [],
         "ms": [
           "terung"
+        ],
+        "pt": [
+          "berinjela"
         ]
       }
     },
@@ -581,7 +629,8 @@
         "JP",
         "SG",
         "MY",
-        "KR"
+        "KR",
+        "BR"
       ],
       "keywords": {
         "zh-Hans": [
@@ -692,6 +741,16 @@
           "tuna",
           "minyak ikan",
           "sos ikan"
+        ],
+        "pt": [
+          "peixe",
+          "peixes",
+          "bacalhau",
+          "salmão",
+          "atum",
+          "anchova",
+          "sardinha",
+          "tilápia"
         ]
       },
       "exclude_keywords": {
@@ -736,7 +795,8 @@
         "ko": [
           "오징어"
         ],
-        "ms": []
+        "ms": [],
+        "pt": []
       }
     },
     "peanuts": {
@@ -751,7 +811,8 @@
         "JP",
         "SG",
         "MY",
-        "KR"
+        "KR",
+        "BR"
       ],
       "keywords": {
         "zh-Hans": [
@@ -819,6 +880,11 @@
           "kacang tanah",
           "mentega kacang tanah",
           "minyak kacang tanah"
+        ],
+        "pt": [
+          "amendoim",
+          "pasta de amendoim",
+          "óleo de amendoim"
         ]
       },
       "exclude_keywords": {
@@ -831,7 +897,8 @@
         "es": [],
         "it": [],
         "ko": [],
-        "ms": []
+        "ms": [],
+        "pt": []
       }
     },
     "soybeans": {
@@ -846,7 +913,8 @@
         "JP",
         "SG",
         "MY",
-        "KR"
+        "KR",
+        "BR"
       ],
       "keywords": {
         "zh-Hans": [
@@ -960,6 +1028,13 @@
           "kicap",
           "tauhu",
           "susu soya"
+        ],
+        "pt": [
+          "soja",
+          "lecitina de soja",
+          "proteína de soja",
+          "extrato de soja",
+          "óleo de soja"
         ]
       },
       "exclude_keywords": {
@@ -1047,7 +1122,8 @@
           "카카오콩",
           "커피콩"
         ],
-        "ms": []
+        "ms": [],
+        "pt": []
       }
     },
     "milk": {
@@ -1062,7 +1138,8 @@
         "JP",
         "SG",
         "MY",
-        "KR"
+        "KR",
+        "BR"
       ],
       "keywords": {
         "zh-Hans": [
@@ -1257,6 +1334,19 @@
           "kaseinat",
           "natrium kaseinat",
           "protein susu"
+        ],
+        "pt": [
+          "leite",
+          "lactose",
+          "soro de leite",
+          "proteína do soro do leite",
+          "caseína",
+          "caseinato",
+          "manteiga",
+          "creme de leite",
+          "queijo",
+          "iogurte",
+          "leitelho"
         ]
       },
       "exclude_keywords": {
@@ -1448,6 +1538,15 @@
           "asid laktik",
           "kalsium laktat",
           "natrium laktat"
+        ],
+        "pt": [
+          "ácido lático",
+          "ácido láctico",
+          "lactato",
+          "manteiga de cacau",
+          "leite de coco",
+          "sem lactose",
+          "zero lactose"
         ]
       }
     },
@@ -1463,7 +1562,8 @@
         "JP",
         "SG",
         "MY",
-        "KR"
+        "KR",
+        "BR"
       ],
       "keywords": {
         "zh-Hans": [
@@ -1628,6 +1728,29 @@
           "makadamia",
           "pekan",
           "kacang pain"
+        ],
+        "pt": [
+          "amêndoa",
+          "amêndoas",
+          "avelã",
+          "avelãs",
+          "castanha-de-caju",
+          "castanha de caju",
+          "castanha-do-pará",
+          "castanha do pará",
+          "castanha-do-brasil",
+          "castanha do brasil",
+          "macadâmia",
+          "macadâmias",
+          "noz",
+          "nozes",
+          "pecã",
+          "pecãs",
+          "noz-pecã",
+          "pistache",
+          "pistaches",
+          "pinoli",
+          "castanhas"
         ]
       },
       "exclude_keywords": {
@@ -1700,6 +1823,12 @@
           "kacang hijau",
           "kacang merah",
           "kacang pis"
+        ],
+        "pt": [
+          "noz-moscada",
+          "noz moscada",
+          "castanha-d'água",
+          "castanha d'água"
         ]
       }
     },
@@ -1755,6 +1884,10 @@
         ],
         "ms": [
           "saderi"
+        ],
+        "pt": [
+          "aipo",
+          "salsão"
         ]
       },
       "exclude_keywords": {
@@ -1767,7 +1900,8 @@
         "es": [],
         "it": [],
         "ko": [],
-        "ms": []
+        "ms": [],
+        "pt": []
       }
     },
     "mustard": {
@@ -1828,6 +1962,9 @@
         "ms": [
           "biji sawi",
           "mustard"
+        ],
+        "pt": [
+          "mostarda"
         ]
       },
       "exclude_keywords": {
@@ -1848,7 +1985,8 @@
         "es": [],
         "it": [],
         "ko": [],
-        "ms": []
+        "ms": [],
+        "pt": []
       }
     },
     "sesame": {
@@ -1925,6 +2063,11 @@
         "ms": [
           "bijan",
           "minyak bijan"
+        ],
+        "pt": [
+          "gergelim",
+          "sementes de sésamo",
+          "sésamo"
         ]
       },
       "exclude_keywords": {
@@ -1944,7 +2087,8 @@
           "들깨",
           "들기름"
         ],
-        "ms": []
+        "ms": [],
+        "pt": []
       }
     },
     "sulphites": {
@@ -1957,7 +2101,8 @@
         "CN",
         "SG",
         "MY",
-        "KR"
+        "KR",
+        "BR"
       ],
       "keywords": {
         "zh-Hans": [
@@ -2024,6 +2169,13 @@
           "sulfit",
           "sulfur dioksida",
           "natrium metabisulfit"
+        ],
+        "pt": [
+          "sulfitos",
+          "sulfito",
+          "dióxido de enxofre",
+          "metabissulfito",
+          "bissulfito"
         ]
       },
       "exclude_keywords": {
@@ -2036,7 +2188,8 @@
         "es": [],
         "it": [],
         "ko": [],
-        "ms": []
+        "ms": [],
+        "pt": []
       }
     },
     "lupin": {
@@ -2090,6 +2243,10 @@
         ],
         "ms": [
           "lupin"
+        ],
+        "pt": [
+          "tremoço",
+          "tremoços"
         ]
       },
       "exclude_keywords": {
@@ -2102,7 +2259,8 @@
         "es": [],
         "it": [],
         "ko": [],
-        "ms": []
+        "ms": [],
+        "pt": []
       }
     },
     "molluscs": {
@@ -2228,6 +2386,14 @@
           "kerang",
           "kekapis",
           "abalon"
+        ],
+        "pt": [
+          "moluscos",
+          "lula",
+          "polvo",
+          "mexilhão",
+          "ostra",
+          "vieira"
         ]
       },
       "exclude_keywords": {
@@ -2242,7 +2408,8 @@
         "ko": [
           "굴소스향"
         ],
-        "ms": []
+        "ms": [],
+        "pt": []
       }
     },
     "buckwheat": {
@@ -2293,6 +2460,10 @@
         "ms": [
           "gandum kuda",
           "soba"
+        ],
+        "pt": [
+          "trigo sarraceno",
+          "trigo-sarraceno"
         ]
       },
       "exclude_keywords": {
@@ -2305,7 +2476,8 @@
         "es": [],
         "it": [],
         "ko": [],
-        "ms": []
+        "ms": [],
+        "pt": []
       }
     },
     "pork": {
@@ -2385,6 +2557,14 @@
           "carne suina",
           "strutto",
           "pancetta"
+        ],
+        "pt": [
+          "porco",
+          "suíno",
+          "carne suína",
+          "gordura suína",
+          "banha",
+          "gelatina suína"
         ]
       },
       "exclude_keywords": {
@@ -2408,7 +2588,8 @@
         "de": [],
         "fr": [],
         "es": [],
-        "it": []
+        "it": [],
+        "pt": []
       }
     },
     "beef": {
@@ -2485,6 +2666,12 @@
           "carne bovina",
           "vitello",
           "sego"
+        ],
+        "pt": [
+          "bovino",
+          "carne bovina",
+          "gordura bovina",
+          "gelatina bovina"
         ]
       },
       "exclude_keywords": {
@@ -2533,7 +2720,8 @@
         "de": [],
         "fr": [],
         "es": [],
-        "it": []
+        "it": [],
+        "pt": []
       }
     },
     "chicken": {
@@ -2609,6 +2797,11 @@
           "pollo",
           "carne di pollo",
           "grasso di pollo"
+        ],
+        "pt": [
+          "frango",
+          "carne de frango",
+          "galinha"
         ]
       },
       "exclude_keywords": {
@@ -2662,7 +2855,8 @@
         ],
         "it": [
           "ceci"
-        ]
+        ],
+        "pt": []
       }
     },
     "peach": {
@@ -2741,6 +2935,9 @@
           "pesca",
           "pesche",
           "nettarina"
+        ],
+        "pt": [
+          "pêssego"
         ]
       },
       "exclude_keywords": {
@@ -2783,7 +2980,8 @@
           "pêche de mer"
         ],
         "es": [],
-        "it": []
+        "it": [],
+        "pt": []
       }
     },
     "tomato": {
@@ -2860,6 +3058,11 @@
           "pomodori",
           "concentrato di pomodoro",
           "passata di pomodoro"
+        ],
+        "pt": [
+          "tomate",
+          "extrato de tomate",
+          "polpa de tomate"
         ]
       },
       "exclude_keywords": {
@@ -2882,7 +3085,69 @@
           "tomate de árbol",
           "tomatillo"
         ],
-        "it": []
+        "it": [],
+        "pt": []
+      }
+    },
+    "natural_latex": {
+      "codex_core": false,
+      "jurisdictions": [
+        "BR"
+      ],
+      "keywords": {
+        "zh-Hans": [
+          "天然乳胶",
+          "天然胶乳"
+        ],
+        "zh-Hant": [
+          "天然乳膠",
+          "天然膠乳"
+        ],
+        "en": [
+          "natural latex",
+          "natural rubber latex"
+        ],
+        "ja": [
+          "天然ゴムラテックス",
+          "ラテックス"
+        ],
+        "de": [
+          "naturlatex"
+        ],
+        "fr": [
+          "latex naturel"
+        ],
+        "es": [
+          "látex natural"
+        ],
+        "it": [
+          "lattice naturale"
+        ],
+        "ko": [
+          "천연라텍스"
+        ],
+        "ms": [
+          "lateks asli"
+        ],
+        "pt": [
+          "látex natural",
+          "latex natural"
+        ]
+      },
+      "exclude_keywords": {
+        "zh-Hans": [],
+        "zh-Hant": [],
+        "en": [],
+        "ja": [],
+        "de": [],
+        "fr": [],
+        "es": [],
+        "it": [],
+        "ko": [],
+        "ms": [],
+        "pt": [
+          "sem látex"
+        ]
       }
     }
   }

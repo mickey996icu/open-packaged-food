@@ -1,0 +1,81 @@
+{
+  "jurisdiction": "BR",
+  "profiles": {
+    "BR/ANVISA-429": {
+      "title": "Brasil ANVISA RDC nº 429/2020 & IN nº 75/2020 — Rotulagem Nutricional (Tabela 100g/100ml, Açúcares Adicionados & Lupa Frontal)",
+      "mandatory_nutrients": [
+        "energy",
+        "carbs_total",
+        "sugars_total",
+        "sugars_added",
+        "protein",
+        "fat_total",
+        "fat_saturated",
+        "fat_trans",
+        "dietary_fiber",
+        "sodium"
+      ],
+      "default_energy_unit": "kcal",
+      "default_basis": ["100g", "100ml", "serving"],
+      "carbohydrate_basis": "carbs_total",
+      "sodium_or_salt": "sodium",
+      "kj_per_kcal": "4.184",
+      "salt_per_sodium_ratio": "2.5",
+      "zero_thresholds_per_100": {
+        "energy_kcal": "4",
+        "energy_kj": "17",
+        "protein": "0.5",
+        "carbs_total": "0.5",
+        "carbs_available": "0.5",
+        "sugars_total": "0.5",
+        "sugars_added": "0.5",
+        "fat_total": "0.5",
+        "fat_saturated": "0.2",
+        "fat_trans": "0.1",
+        "cholesterol": "5",
+        "dietary_fiber": "0.5",
+        "sodium": "5"
+      },
+      "nrv_reference": {
+        "energy_kcal": "2000",
+        "energy_kj": "8400",
+        "carbs_total": "300",
+        "carbs_available": "300",
+        "sugars_added": "50",
+        "protein": "50",
+        "fat_total": "65",
+        "fat_saturated": "20",
+        "fat_trans": "2",
+        "dietary_fiber": "25",
+        "sodium": "2000",
+        "cholesterol": "300",
+        "calcium": "1000",
+        "iron": "14",
+        "potassium": "3500",
+        "vitamin_a": "800",
+        "vitamin_c": "100",
+        "vitamin_d": "15"
+      },
+      "ingredients_grammar": {
+        "prefixes": [
+          "Ingredientes:",
+          "INGREDIENTES:",
+          "Ingredientes :",
+          "INGREDIENTES :",
+          "Composição:",
+          "COMPOSIÇÃO:",
+          "Ingredients:",
+          "INGREDIENTS:"
+        ],
+        "top_level_delimiters": [",", ";", "，", "；"],
+        "open_brackets": ["(", "[", "{", "（"],
+        "close_brackets": [")", "]", "}", "）"],
+        "trailing_punctuation": [".", "。"],
+        "additive_slash_split": null
+      },
+      "registries": [
+        "BR/USP-TBCA"
+      ]
+    }
+  }
+}

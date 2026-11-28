@@ -339,7 +339,8 @@
     "beef": "牛肉",
     "chicken": "鶏肉",
     "peach": "もも（桃）",
-    "tomato": "トマト"
+    "tomato": "トマト",
+    "natural_latex": "天然ゴムラテックス"
   },
   "roles": {
     "brand_owner": "ブランド所有者",

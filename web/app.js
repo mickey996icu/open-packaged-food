@@ -50,6 +50,7 @@ let LOCALE_MANIFEST = {
     { code: "fr", label: "Français", short: "FR", region: "EU", dir: "ltr" },
     { code: "es", label: "Español", short: "ES", region: "EU", dir: "ltr" },
     { code: "it", label: "Italiano", short: "IT", region: "EU", dir: "ltr" },
+    { code: "pt", label: "Português", short: "PT", region: "BR/PT", dir: "ltr" },
   ],
 };
 const LOCALE_CACHE = {};

@@ -52,10 +52,10 @@ _TRAILING_PERMISSION_CLAUSE_RE = re.compile(
     re.IGNORECASE,
 )
 _LEADING_CONTAINS_WORD_RE = re.compile(
-    r"^(?P<kw>mengandungi|contains|including|termasuk)\s+",
+    r"^(?P<kw>mengandungi|contains|including|termasuk|contém|contem|incluindo)\s+",
     re.IGNORECASE,
 )
-_CONJUNCTION_TOKEN_RE = re.compile(r"\s+(?:dan|and)\s+", re.IGNORECASE)
+_CONJUNCTION_TOKEN_RE = re.compile(r"\s+(?:dan|and|e(?!\s*[0-9]))\s+", re.IGNORECASE)
 
 
 def _strip_permission_tail(s: str) -> str:

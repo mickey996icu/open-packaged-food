@@ -13,6 +13,7 @@ from typing import Any
 
 from opf.audit_lexicon import (
     ADDR_PROVINCE_RE as _ADDR_PROVINCE_RE,
+    BR_SIMPLIFIED_PANEL_CLAIM_RE,
     CN_PROVINCE_CODES,
     COMPANY_REG_NO_RE,
     COMPOUND_ALLERGEN_CARRIER_RE,
@@ -210,11 +211,22 @@ def _check_nutrition(
         if profile_id in ("HK/CFS-132W", "SG/SFA-FR", "MY/MOH-R18B") and nid == "carbs_available":
             if "carbs_available" not in by_nid and "carbs_total" not in by_nid:
                 missing.append("carbs_available/carbs_total")
+        elif profile_id == "BR/ANVISA-429" and nid == "carbs_total":
+            if "carbs_total" not in by_nid and "carbs_available" not in by_nid:
+                missing.append("carbs_total/carbs_available")
         elif nid not in by_nid:
             missing.append(nid)
     if missing:
-        _emit(findings, "ERROR", "MISSING_MANDATORY_NUTRIENTS", pid, eid, path,
-              f"{profile_id} 缺少必填营养素行: {', '.join(missing)}")
+        if profile_id == "BR/ANVISA-429" and "energy" not in missing and "carbs_total/carbs_available" not in missing:
+            claims_pool = " ".join(
+                str(c) for c in [*(attrs.get("claims_text") or []), attrs.get("usage_text") or ""] if str(c).strip()
+            )
+            if not BR_SIMPLIFIED_PANEL_CLAIM_RE.search(claims_pool):
+                _emit(findings, "INFO", "BR_SIMPLIFIED_PANEL_CHECK", pid, eid, path,
+                      f"BR/ANVISA-429 省略了 {', '.join(missing)}；请对照原图确认是否印有 RDC 429 Art. 15 §3º 简化营养声明 (Não contém quantidades significativas de...)")
+        else:
+            _emit(findings, "ERROR", "MISSING_MANDATORY_NUTRIENTS", pid, eid, path,
+                  f"{profile_id} 缺少必填营养素行: {', '.join(missing)}")
 
     def _first_g(nid: str) -> tuple[dict[str, Any], Decimal] | None:
         for r in by_nid.get(nid, []):
