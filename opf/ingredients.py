@@ -586,8 +586,15 @@ def _align_semantic_tree(
             )
         return None
 
-    def _is_token_boundary(pos: int) -> bool:
-        return pos >= n_chars or raw_text[pos] in allowed_chars
+    def _qual_matches_at(part: str, pos: int, next_child: dict[str, Any] | None) -> bool:
+        if not raw_text.startswith(part, pos):
+            return False
+        if next_child is None:
+            return True
+        c_tok = next_child.get("functional_class") or next_child.get("name")
+        if not isinstance(c_tok, str) or not c_tok or not raw_text.startswith(c_tok, pos):
+            return True
+        return raw_text.startswith(c_tok, _skip_structural(pos + len(part)))
 
     def _walk(node: dict[str, Any]) -> dict[str, Any] | None:
         if not isinstance(node, dict):
@@ -629,12 +636,12 @@ def _align_semantic_tree(
         first_q_span: list[int] | None = None
         last_q_span: list[int] | None = None
 
-        def _try_consume_qual_at_gap() -> bool:
+        def _try_consume_qual_at_gap(next_child: dict[str, Any] | None) -> bool:
             nonlocal q_idx, first_q_span, last_q_span
             if not has_qual or not isinstance(qual_val, str) or q_idx >= len(q_parts):
                 return True
             peek = _skip_structural(cursor)
-            if q_idx == 0 and raw_text.startswith(qual_val, peek) and _is_token_boundary(peek + len(qual_val)):
+            if q_idx == 0 and _qual_matches_at(qual_val, peek, next_child):
                 sp = _match_token(qual_val, f"qualifier({qual_val})", explicit_span=None)
                 if sp is None:
                     return False
@@ -644,7 +651,7 @@ def _align_semantic_tree(
             while q_idx < len(q_parts):
                 part = q_parts[q_idx]
                 peek = _skip_structural(cursor)
-                if raw_text.startswith(part, peek) and _is_token_boundary(peek + len(part)):
+                if _qual_matches_at(part, peek, next_child):
                     lbl = f"qualifier_part[{q_idx}]({part})" if len(q_parts) > 1 else f"qualifier({qual_val})"
                     sp = _match_token(part, lbl, explicit_span=None)
                     if sp is None:
@@ -658,15 +665,16 @@ def _align_semantic_tree(
             return True
 
         if children:
-            if has_qual and not _try_consume_qual_at_gap():
+            if has_qual and not _try_consume_qual_at_gap(children[0]):
                 return None
             annotated_children: list[dict[str, Any]] = []
-            for child in children:
+            for idx_c, child in enumerate(children):
                 c_out = _walk(child)
                 if c_out is None:
                     return None
                 annotated_children.append(c_out)
-                if has_qual and not _try_consume_qual_at_gap():
+                nxt = children[idx_c + 1] if (idx_c + 1) < len(children) else None
+                if has_qual and not _try_consume_qual_at_gap(nxt):
                     return None
             out["children"] = annotated_children
 

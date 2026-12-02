@@ -231,6 +231,22 @@ class TestV036ZeroBoundsAndBrackets(unittest.TestCase):
         self.assertEqual(verify_ingredients_round_trip(raw_3, manual_nodes_3, "CN/GB28050-2025"), [])
         self.assertEqual(verify_ingredients_round_trip(raw_2[: -len("、食用盐)") ] + ")", manual_nodes_3, "CN/GB28050-2025"), [])
 
+        # 3b. Legacy adjacent prefix qualifier ("含") directly abutting child name without delimiter
+        raw_han = "食用香精(含β-胡萝卜素)、复配原料(大豆油)(大豆)"
+        legacy_nodes = [
+            {
+                "name": "食用香精",
+                "qualifier": "含",
+                "children": [{"name": "β-胡萝卜素", "ins": "160a", "is_additive": True}],
+            },
+            {
+                "name": "复配原料",
+                "qualifier": "大豆",
+                "children": [{"name": "大豆油"}],
+            },
+        ]
+        self.assertEqual(verify_ingredients_round_trip(raw_han, legacy_nodes, "CN/GB28050-2025"), [])
+
         # 4. Option B: unclosed bracket fails until minimal closing bracket is added
         unclosed = "食品添加剂(柠檬酸、果胶"
         self.assertTrue(
