@@ -1,6 +1,6 @@
 # Contributing to OpenPackagedFood (`opf`)
 
-**[English](CONTRIBUTING.md) | [简体中文](CONTRIBUTING.zh-CN.md)** · **[Live Explorer & API](https://mickey996icu.github.io/opf-data/)** · **[`opf-data` Repository](https://github.com/mickey996icu/opf-data)** · **[`opf-media` Repository](https://github.com/mickey996icu/opf-media)**
+**[English](CONTRIBUTING.md) | [简体中文](CONTRIBUTING.zh-CN.md)** · **[📸 Capture & Modeling Guide](docs/CAPTURE-AND-MODELING-GUIDE.md)** · **[Live Explorer & API](https://mickey996icu.github.io/opf-data/)** · **[`opf-data` Repository](https://github.com/mickey996icu/opf-data)** · **[`opf-media` Repository](https://github.com/mickey996icu/opf-media)**
 
 Thank you for contributing to **OpenPackagedFood (`opf` v0.3)**—an evidence-first, zero-judgment open database for global industrial packaged foods.
 
@@ -18,10 +18,10 @@ Photograph only crisp factual label areas:
 - **Ingredients List** (`ingredients_box`): Complete verbatim ingredients text and percentage qualifiers;
 - **Allergen / Manufacturer & Standards Block** (`allergen_statement`, `manufacturer_block`): Standard code (`GB/T ...`), co-packers, plant codes, licenses (`SC...`), and coarse `YYYY-MM` production month;
 - **Barcode & Net Content** (`barcode_net_content`): GTIN and net weight/volume.
-> Never upload full front-of-pack cover artwork—limiting crops to factual text regions minimizes copyright surface and keeps OCR legible.
+> Never upload full front-of-pack cover artwork—limiting crops to factual text regions minimizes copyright surface and keeps OCR legible. For the **7 manual review gates, circular-lid solid-color artwork masking, tight corner text crops, factory heat-seal tolerances, statutory zero-rounding sub-nutrient rules, and unclosed-bracket handling**, read the **[Label Capture & Data Modeling Guide](docs/CAPTURE-AND-MODELING-GUIDE.md)**.
 
 ### 2. Clone, Generate, Validate & Push Dual PRs
-You can prepare `draft.json` starting from [`skills/opf/examples/draft.minimal.json`](skills/opf/examples/draft.minimal.json) (or generate it with an AI Agent running [`skills/opf`](skills/opf)).
+You can prepare `draft.json` starting from the scenario templates in [`skills/opf/examples/`](skills/opf/examples/) ([`draft.minimal.json`](skills/opf/examples/draft.minimal.json), [`draft.gb28050-2025.json`](skills/opf/examples/draft.gb28050-2025.json), [`draft.exempt-water.json`](skills/opf/examples/draft.exempt-water.json), [`draft.per-serving-intl.json`](skills/opf/examples/draft.per-serving-intl.json)) or generate it with an AI Agent running [`skills/opf`](skills/opf).
 
 1. **Clone the three repositories** (fork `opf-media` and `opf-data` under your GitHub account first if pushing from a fork):
    ```bash
@@ -57,7 +57,7 @@ You can prepare `draft.json` starting from [`skills/opf/examples/draft.minimal.j
 ### Optional One-Step Automation (`uvx` + `gh` / Phase 2 HTTP Relay)
 - **Optional Developer Shortcut (`uvx` + `gh`)**: Developers who prefer zero pre-cloning and already have `uvx` + authenticated `gh` (`gh auth login`) can optionally automate transcoding, sparse shallow forks, and dual-PR creation in one command:
   ```bash
-  uvx --from git+https://github.com/mickey996icu/open-packaged-food@v0.3.5 \
+  uvx --from git+https://github.com/mickey996icu/open-packaged-food@v0.3.6 \
     opf pr --input draft.json \
     --photo nutrition_table=crop_nutrition.jpg \
     --photo ingredients_box=crop_ingredients.jpg \

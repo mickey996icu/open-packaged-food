@@ -198,13 +198,15 @@ def _check_nutrition(
         if isinstance(row.get("nutrient"), str):
             by_nid.setdefault(row["nutrient"], []).append(row)
 
+    try:
+        profile_doc = get_profile(profile_id)
+    except KeyError:
+        profile_doc = {}
+
     if profile_id.startswith("US/"):
         mandatory = ["energy", "fat_total", "sodium", "carbs_total", "protein"]
     else:
-        try:
-            mandatory = list(get_profile(profile_id).get("mandatory_nutrients", []))
-        except KeyError:
-            mandatory = []
+        mandatory = list(profile_doc.get("mandatory_nutrients", []))
 
     missing: list[str] = []
     for nid in mandatory:
@@ -236,6 +238,40 @@ def _check_nutrition(
                     return r, v
         return None
 
+    factor = _basis_to_100_factor(core)
+    decl_basis = (core.get("nutrition_declared") or {}).get("basis") or {}
+    b_val = _parse_dec(decl_basis.get("value"))
+    b_unit = str(decl_basis.get("unit") or "").strip().lower()
+    z_serv = profile_doc.get("zero_thresholds_per_serving") or {}
+    z_100 = profile_doc.get("zero_thresholds_per_100") or {}
+
+    def _zero_bound_g(nid: str) -> Decimal | None:
+        alt = "carbs_available" if nid == "carbs_total" else ("carbs_total" if nid == "carbs_available" else None)
+        if b_unit == "serving" and b_val and b_val > 0 and (nid in z_serv or (alt and alt in z_serv)):
+            d = _parse_dec(z_serv.get(nid) or (z_serv.get(alt) if alt else None))
+            return (d * b_val) if d is not None else None
+        if z_serv and not z_100 and factor is not None and factor != Decimal("1") and (nid in z_serv or (alt and alt in z_serv)):
+            return _parse_dec(z_serv.get(nid) or (z_serv.get(alt) if alt else None))
+        if factor is not None and factor > 0 and (nid in z_100 or (alt and alt in z_100)):
+            d = _parse_dec(z_100.get(nid) or (z_100.get(alt) if alt else None))
+            return (d / factor) if d is not None else None
+        return None
+
+    def _emit_subset_violation(sub_val: Decimal, tot_row: dict[str, Any], tot_val: Decimal, tot_key: str, desc: str) -> None:
+        tot_qual = str(tot_row.get("qualifier") or "=")
+        if tot_val == Decimal("0") and tot_qual == "=":
+            zb = _zero_bound_g(tot_key)
+            if zb is not None and sub_val <= zb:
+                _emit(findings, "INFO", "SUBSET_WITHIN_ZERO_THRESHOLD", pid, eid, path,
+                      f"{desc}，处于 {profile_id} 总项“0”界限值 (≤{format_canonical_decimal(zb)}g) 修约范围内；请对照实拍图确认原表如实印刷")
+                return
+        gap = sub_val - tot_val
+        if tot_val > Decimal("0") and tot_qual == "=" and gap <= Decimal("0.5") and (factor is None or gap * factor <= Decimal("1.0")):
+            _emit(findings, "WARN", "NUTRIENT_SUBSET_ROUNDING_GAP", pid, eid, path,
+                  f"{desc}，疑似总项与子项修约间隔不同所致尾差；请对照原图核实是否原表印刷如此")
+            return
+        _emit(findings, "ERROR", "NUTRIENT_SUBSET_EXCEEDS_TOTAL", pid, eid, path, desc)
+
     g_rows = {k: _first_g(k) for k in (
         "protein", "fat_total", "fat_saturated", "fat_trans",
         "carbs_available", "carbs_total", "sugars_total", "sugars_added", "dietary_fiber",
@@ -248,8 +284,10 @@ def _check_nutrition(
             and _is_upper_bounded_or_exact(tot_item[0])
             and sub_item[1] > tot_item[1]
         ):
-            _emit(findings, "ERROR", "NUTRIENT_SUBSET_EXCEEDS_TOTAL", pid, eid, path,
-                  f"{label} ({sub_item[1]}g) 大于 {tot_key} ({tot_item[1]}g)")
+            _emit_subset_violation(
+                sub_item[1], tot_item[0], tot_item[1], tot_key,
+                f"{label} ({sub_item[1]}g) 大于 {tot_key} ({tot_item[1]}g)",
+            )
 
     fat_tot, fat_sat, fat_trans = g_rows["fat_total"], g_rows["fat_saturated"], g_rows["fat_trans"]
     if (
@@ -260,11 +298,12 @@ def _check_nutrition(
         and fat_sat[1] <= fat_tot[1] and fat_trans[1] <= fat_tot[1]
         and (fat_sat[1] + fat_trans[1]) > fat_tot[1]
     ):
-        _emit(findings, "ERROR", "NUTRIENT_SUBSET_EXCEEDS_TOTAL", pid, eid, path,
-              f"饱和脂肪+反式脂肪 ({fat_sat[1]}+{fat_trans[1]}g) 大于总脂肪 ({fat_tot[1]}g)")
+        _emit_subset_violation(
+            fat_sat[1] + fat_trans[1], fat_tot[0], fat_tot[1], "fat_total",
+            f"饱和脂肪+反式脂肪 ({fat_sat[1]}+{fat_trans[1]}g) 大于总脂肪 ({fat_tot[1]}g)",
+        )
 
     energy_rows = by_nid.get("energy", [])
-    factor = _basis_to_100_factor(core)
     if energy_rows and factor is not None:
         all_zero = all((_parse_dec(r.get("value")) == Decimal("0")) and _is_upper_bounded_or_exact(r) for r in energy_rows)
         if all_zero:

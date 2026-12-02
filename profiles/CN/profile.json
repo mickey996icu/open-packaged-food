@@ -75,7 +75,7 @@
         "energy_kj": "17",
         "protein": "0.5",
         "fat_total": "0.5",
-        "fat_saturated": "0.5",
+        "fat_saturated": "0.1",
         "fat_trans": "0.3",
         "carbs_available": "0.5",
         "sugars_total": "0.5",

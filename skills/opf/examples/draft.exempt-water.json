@@ -1,0 +1,82 @@
+{
+  "id": "gtin:00000000000031",
+  "core": {
+    "regulatory_profile": "CN/GB28050-2011",
+    "net_content": [
+      {
+        "value": "550",
+        "unit": "ml"
+      }
+    ],
+    "nutrition_declared": null,
+    "nutrition_exemption": {
+      "category": "packaged_water",
+      "legal_basis": "GB 28050 豁免强制标示营养标签之包装饮用水"
+    },
+    "special_indicators": [
+      {
+        "name": "钙",
+        "qualifier": ">=",
+        "value": "400",
+        "unit": "ug/100ml"
+      },
+      {
+        "name": "偏硅酸",
+        "qualifier": ">=",
+        "value": "180",
+        "unit": "ug/100ml"
+      },
+      {
+        "name": "pH值(25℃)",
+        "value": "7.3",
+        "tolerance": "0.5"
+      }
+    ]
+  },
+  "attributes": {
+    "product_name": [
+      {
+        "lang": "zh-Hans",
+        "text": "饮用天然水"
+      }
+    ],
+    "brand": "示例山泉",
+    "net_content_label": "净含量 550mL",
+    "ingredients_text": [
+      {
+        "lang": "zh-Hans",
+        "text": "天然水"
+      }
+    ],
+    "product_standard": [
+      "GB 19298"
+    ],
+    "parties": [
+      {
+        "role": "manufacturer",
+        "name": "示例山泉饮用水有限公司",
+        "address": "浙江省杭州市淳安县示例水源路1号",
+        "license": "SC10633012700001"
+      }
+    ],
+    "origin": {
+      "country": "CN",
+      "region": "浙江省杭州市",
+      "raw_text": "水源地：浙江省杭州市淳安县"
+    },
+    "shelf_life": {
+      "value": "24",
+      "unit": "month"
+    },
+    "storage_text": "置于阴凉干燥处，避免阳光暴晒。"
+  },
+  "evidence": [
+    {
+      "type": "community_report",
+      "provenance": "external_contributor",
+      "contributor": "github:example-contributor",
+      "reported_at": "2026-10-01",
+      "vintage_month": "2026-09"
+    }
+  ]
+}

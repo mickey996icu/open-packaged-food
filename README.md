@@ -1,6 +1,6 @@
 # OpenPackagedFood (`opf`)
 
-**[English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Italiano](README.it.md)** · **[Contributing](CONTRIBUTING.md)** · **[Governance](GOVERNANCE.md)** · **[ODbL Guide](docs/ODbL-GUIDE.md)** · **[Data Limitations](docs/DATA-LIMITATIONS.md)** · **[Specification](spec/SPEC.md)** · **[Design](docs/DESIGN.md)**
+**[English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Italiano](README.it.md)** · **[Contributing](CONTRIBUTING.md)** · **[Capture & Modeling Guide](docs/CAPTURE-AND-MODELING-GUIDE.md)** · **[Governance](GOVERNANCE.md)** · **[ODbL Guide](docs/ODbL-GUIDE.md)** · **[Data Limitations](docs/DATA-LIMITATIONS.md)** · **[Specification](spec/SPEC.md)** · **[Design](docs/DESIGN.md)**
 
 > 🌐 **Web Explorer & Local Scanner**: [https://mickey996icu.github.io/opf-data/](https://mickey996icu.github.io/opf-data/)
 >

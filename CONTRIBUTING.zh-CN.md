@@ -1,6 +1,6 @@
 # 贡献指南 (Contributing to OpenPackagedFood)
 
-**[English](CONTRIBUTING.md) | [简体中文](CONTRIBUTING.zh-CN.md)** · **[在线检索与 API](https://mickey996icu.github.io/opf-data/)** · **[`opf-data` 仓库](https://github.com/mickey996icu/opf-data)** · **[`opf-media` 仓库](https://github.com/mickey996icu/opf-media)**
+**[English](CONTRIBUTING.md) | [简体中文](CONTRIBUTING.zh-CN.md)** · **[📸 实拍裁图与数据建模指南](docs/CAPTURE-AND-MODELING-GUIDE.zh-CN.md)** · **[在线检索与 API](https://mickey996icu.github.io/opf-data/)** · **[`opf-data` 仓库](https://github.com/mickey996icu/opf-data)** · **[`opf-media` 仓库](https://github.com/mickey996icu/opf-media)**
 
 感谢你参与共建 **OpenPackagedFood (`opf` v0.3)**！我们的目标是打造一个**以证据为准、零主观判断、对 AI Agent 极度友好**的全球工业预包装食品开放数据库。
 
@@ -18,10 +18,10 @@
 - **配料表**（`ingredients_box`）：完整配料及百分比添加量；
 - **致敏原 / 厂家与标准区**（`allergen_statement`、`manufacturer_block`）：执行标准（如 `GB/T ...`）、受托代工厂、生产许可证（`SC...`）及粗粒度年月 `YYYY-MM`（或到期年月减保质期推算）；
 - **条码与净含量**（`barcode_net_content`）：GTIN 与净含量。
-> 切勿上传整盒正面商业美工封面图，以降低版权风险并提高 OCR 精度。
+> 切勿上传整盒正面商业美工封面图，以降低版权风险并提高 OCR 精度。关于**人工审稿 7 项红线、环形盒盖纯色遮罩、正面美食图边角局部文字裁图、热封擦字容忍度、国标“0 界限”修约与原袋漏印括号补齐**的完整规范，请务必参阅 **[《实拍裁图与数据建模实操指南》](docs/CAPTURE-AND-MODELING-GUIDE.zh-CN.md)**。
 
 ### 2. 克隆三仓、生成脱敏记录、本地校验与推送双 PR
-参考 [`skills/opf/examples/draft.minimal.json`](skills/opf/examples/draft.minimal.json) 编写（或使用配置了 [`skills/opf`](skills/opf) 的 AI Agent 生成）`draft.json`：
+参考 [`skills/opf/examples/`](skills/opf/examples/) 下的多场景模板（最小模板 [`draft.minimal.json`](skills/opf/examples/draft.minimal.json)、国标 1+6 模板 [`draft.gb28050-2025.json`](skills/opf/examples/draft.gb28050-2025.json)、免标饮用水模板 [`draft.exempt-water.json`](skills/opf/examples/draft.exempt-water.json)、按份多语模板 [`draft.per-serving-intl.json`](skills/opf/examples/draft.per-serving-intl.json)）编写，或使用配置了 [`skills/opf`](skills/opf) 的 AI Agent 生成 `draft.json`：
 
 1. **克隆三个仓库**（外部贡献者请先在 GitHub fork `opf-media` 与 `opf-data` 再克隆）：
    ```bash
@@ -57,7 +57,7 @@
 ### 可选一键自动化通道（`uvx` + `gh` / 第二阶段 HTTP Relay）
 - **可选开发者快捷通道（`uvx` + `gh`）**：若本地已安装 `uvx` 且完成 `gh auth login`，也可选用 `opf pr` 一键完成 WebP 脱敏、稀疏 fork 检出并开出双仓互链 PR：
   ```bash
-  uvx --from git+https://github.com/mickey996icu/open-packaged-food@v0.3.5 \
+  uvx --from git+https://github.com/mickey996icu/open-packaged-food@v0.3.6 \
     opf pr --input draft.json \
     --photo nutrition_table=crop_nutrition.jpg \
     --photo ingredients_box=crop_ingredients.jpg \

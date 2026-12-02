@@ -273,6 +273,21 @@ def _parse_segment(
                         paren_groups.append((open_idx, in_s, in_e, i))
                         open_idx = -1
 
+    if paren_groups:
+        t_s, t_e = _strip_span(text, paren_groups[-1][3] + 1, seg_end)
+        if t_s < t_e and not QUALIFIER_ONLY_RE.match(text[t_s:t_e]):
+            head_end = seg_end
+            paren_groups = []
+        else:
+            for k in range(len(paren_groups) - 2, -1, -1):
+                g_s, g_e = _strip_span(text, paren_groups[k][3] + 1, paren_groups[k + 1][0])
+                if g_s < g_e:
+                    gap_str = text[g_s:g_e]
+                    if not all(c in ALLOWED_STRUCTURAL_CHARS or c in delimiters for c in gap_str) and not QUALIFIER_ONLY_RE.match(gap_str):
+                        head_end = paren_groups[k + 1][0]
+                        paren_groups = paren_groups[k + 1 :]
+                        break
+
     if head_end is None:
         head_end = seg_end
 
@@ -571,46 +586,8 @@ def _align_semantic_tree(
             )
         return None
 
-    def _qualifier_starts_at(qual_val: Any, pos: int) -> bool:
-        if not isinstance(qual_val, str) or not qual_val:
-            return False
-        if raw_text.startswith(qual_val, pos):
-            return True
-        if "；" in qual_val or ";" in qual_val:
-            parts = [p.strip() for p in re.split(r"[；;]", qual_val) if p.strip()]
-            if len(parts) >= 2 and raw_text.startswith(parts[0], pos):
-                return True
-        return False
-
-    def _match_qualifier(qual_val: Any, explicit_span: Any = None) -> list[int] | None:
-        nonlocal cursor
-        if not isinstance(qual_val, str) or not qual_val:
-            errors.append(f"Invalid empty token for qualifier({qual_val})")
-            return None
-        peek = _skip_structural(cursor)
-        if raw_text.startswith(qual_val, peek):
-            return _match_token(qual_val, f"qualifier({qual_val})", explicit_span=explicit_span)
-        if "；" in qual_val or ";" in qual_val:
-            parts = [p.strip() for p in re.split(r"[；;]", qual_val) if p.strip()]
-            if len(parts) >= 2:
-                first_span: list[int] | None = None
-                last_span: list[int] | None = None
-                for idx, part in enumerate(parts):
-                    sp = _match_token(part, f"qualifier_part[{idx}]({part})", explicit_span=None)
-                    if sp is None:
-                        return None
-                    if first_span is None:
-                        first_span = sp
-                    last_span = sp
-                assert first_span is not None and last_span is not None
-                combined = [first_span[0], last_span[1]]
-                if explicit_span is not None and explicit_span != combined:
-                    errors.append(
-                        f"Explicit span {explicit_span!r} for qualifier({qual_val}) disagrees with monotonic span {combined!r}"
-                    )
-                    return None
-                return combined
-        return _match_token(qual_val, f"qualifier({qual_val})", explicit_span=explicit_span)
+    def _is_token_boundary(pos: int) -> bool:
+        return pos >= n_chars or raw_text[pos] in allowed_chars
 
     def _walk(node: dict[str, Any]) -> dict[str, Any] | None:
         if not isinstance(node, dict):
@@ -630,67 +607,96 @@ def _align_semantic_tree(
             out["functional_class_span"] = fc_span
 
         name = node.get("name")
-        name_span = _match_token(
-            name,
-            f"ingredient({name})",
-            explicit_span=node.get("span"),
-        )
+        name_span = _match_token(name, f"ingredient({name})", explicit_span=node.get("span"))
         if name_span is None:
             return None
         out["span"] = name_span
 
         children = node.get("children") or []
         has_qual = "qualifier" in node and node["qualifier"] is not None
+        qual_val = node.get("qualifier")
+        explicit_q_span = node.get("qualifier_span")
 
-        if has_qual and children:
+        if has_qual and (not isinstance(qual_val, str) or not qual_val):
+            errors.append(f"Invalid empty token for qualifier({qual_val})")
+            return None
+
+        q_parts: list[str] = []
+        if has_qual and isinstance(qual_val, str):
+            split_p = [p.strip() for p in re.split(r"[；;]", qual_val) if p.strip()]
+            q_parts = split_p if len(split_p) >= 2 else [qual_val]
+        q_idx = 0
+        first_q_span: list[int] | None = None
+        last_q_span: list[int] | None = None
+
+        def _try_consume_qual_at_gap() -> bool:
+            nonlocal q_idx, first_q_span, last_q_span
+            if not has_qual or not isinstance(qual_val, str) or q_idx >= len(q_parts):
+                return True
             peek = _skip_structural(cursor)
-            if _qualifier_starts_at(node["qualifier"], peek):
-                q_span = _match_qualifier(
-                    node["qualifier"],
-                    explicit_span=node.get("qualifier_span"),
-                )
-                if q_span is None:
+            if q_idx == 0 and raw_text.startswith(qual_val, peek) and _is_token_boundary(peek + len(qual_val)):
+                sp = _match_token(qual_val, f"qualifier({qual_val})", explicit_span=None)
+                if sp is None:
+                    return False
+                first_q_span = last_q_span = sp
+                q_idx = len(q_parts)
+                return True
+            while q_idx < len(q_parts):
+                part = q_parts[q_idx]
+                peek = _skip_structural(cursor)
+                if raw_text.startswith(part, peek) and _is_token_boundary(peek + len(part)):
+                    lbl = f"qualifier_part[{q_idx}]({part})" if len(q_parts) > 1 else f"qualifier({qual_val})"
+                    sp = _match_token(part, lbl, explicit_span=None)
+                    if sp is None:
+                        return False
+                    if first_q_span is None:
+                        first_q_span = sp
+                    last_q_span = sp
+                    q_idx += 1
+                else:
+                    break
+            return True
+
+        if children:
+            if has_qual and not _try_consume_qual_at_gap():
+                return None
+            annotated_children: list[dict[str, Any]] = []
+            for child in children:
+                c_out = _walk(child)
+                if c_out is None:
                     return None
-                out["qualifier_span"] = q_span
-                annotated_children: list[dict[str, Any]] = []
-                for child in children:
-                    c_out = _walk(child)
-                    if c_out is None:
-                        return None
-                    annotated_children.append(c_out)
-                out["children"] = annotated_children
-            else:
-                annotated_children = []
-                for child in children:
-                    c_out = _walk(child)
-                    if c_out is None:
-                        return None
-                    annotated_children.append(c_out)
-                out["children"] = annotated_children
-                q_span = _match_qualifier(
-                    node["qualifier"],
-                    explicit_span=node.get("qualifier_span"),
-                )
-                if q_span is None:
+                annotated_children.append(c_out)
+                if has_qual and not _try_consume_qual_at_gap():
                     return None
-                out["qualifier_span"] = q_span
-        else:
-            if children:
-                annotated_children = []
-                for child in children:
-                    c_out = _walk(child)
-                    if c_out is None:
+            out["children"] = annotated_children
+
+        if has_qual and isinstance(qual_val, str):
+            if q_idx == 0 and len(q_parts) > 1:
+                peek = _skip_structural(cursor)
+                if raw_text.startswith(qual_val, peek):
+                    sp = _match_token(qual_val, f"qualifier({qual_val})", explicit_span=None)
+                    if sp is None:
                         return None
-                    annotated_children.append(c_out)
-                out["children"] = annotated_children
-            if has_qual:
-                q_span = _match_qualifier(
-                    node["qualifier"],
-                    explicit_span=node.get("qualifier_span"),
-                )
-                if q_span is None:
+                    first_q_span = last_q_span = sp
+                    q_idx = len(q_parts)
+            while q_idx < len(q_parts):
+                part = q_parts[q_idx]
+                lbl = f"qualifier_part[{q_idx}]({part})" if len(q_parts) > 1 else f"qualifier({qual_val})"
+                sp = _match_token(part, lbl, explicit_span=None)
+                if sp is None:
                     return None
-                out["qualifier_span"] = q_span
+                if first_q_span is None:
+                    first_q_span = sp
+                last_q_span = sp
+                q_idx += 1
+            assert first_q_span is not None and last_q_span is not None
+            combined_q = [first_q_span[0], last_q_span[1]]
+            if explicit_q_span is not None and explicit_q_span != combined_q:
+                errors.append(
+                    f"Explicit span {explicit_q_span!r} for qualifier({qual_val}) disagrees with monotonic span {combined_q!r}"
+                )
+                return None
+            out["qualifier_span"] = combined_q
 
         return out
 

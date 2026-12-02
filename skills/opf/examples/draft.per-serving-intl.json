@@ -1,0 +1,130 @@
+{
+  "id": "gtin:00000000000048",
+  "track": "SG/default",
+  "core": {
+    "regulatory_profile": "SG/SFA-FR",
+    "net_content": [
+      {
+        "value": "280",
+        "unit": "g"
+      }
+    ],
+    "serving_size": {
+      "value": "56",
+      "unit": "g"
+    },
+    "nutrition_declared": {
+      "basis": {
+        "value": "1",
+        "unit": "serving"
+      },
+      "rows": [
+        {
+          "nutrient": "energy",
+          "value": "210",
+          "unit": "kcal"
+        },
+        {
+          "nutrient": "protein",
+          "value": "6.0",
+          "unit": "g"
+        },
+        {
+          "nutrient": "fat_total",
+          "value": "2.5",
+          "unit": "g"
+        },
+        {
+          "nutrient": "fat_saturated",
+          "value": "0.8",
+          "unit": "g"
+        },
+        {
+          "nutrient": "fat_trans",
+          "value": "0",
+          "unit": "g"
+        },
+        {
+          "nutrient": "cholesterol",
+          "value": "0",
+          "unit": "mg"
+        },
+        {
+          "nutrient": "carbs_total",
+          "value": "41.0",
+          "unit": "g"
+        },
+        {
+          "nutrient": "sugars_total",
+          "value": "3.5",
+          "unit": "g"
+        },
+        {
+          "nutrient": "dietary_fiber",
+          "value": "2.0",
+          "unit": "g"
+        },
+        {
+          "nutrient": "sodium",
+          "value": "290",
+          "unit": "mg"
+        }
+      ]
+    },
+    "allergens_declared": {
+      "contains": [
+        "gluten_cereals",
+        "soy"
+      ],
+      "may_contain": [
+        "sesame"
+      ]
+    }
+  },
+  "attributes": {
+    "product_name": [
+      {
+        "lang": "en",
+        "text": "Example Wholegrain Oat Noodles"
+      },
+      {
+        "lang": "zh-Hans",
+        "text": "示例全谷燕麦面"
+      }
+    ],
+    "brand": "Example Harvest",
+    "net_content_label": "Net Weight: 280g (5 x 56g)",
+    "ingredients_text": [
+      {
+        "lang": "en",
+        "text": "Wheat Flour, Wholegrain Oat Flour (20%-25%), Water, Soy Sauce (Water, Soybeans, Wheat, Salt) and Acidity Regulator (INS 500(i))."
+      }
+    ],
+    "allergens_raw_text": "Contains: Wheat, Gluten, Soy. May contain traces of Sesame.",
+    "parties": [
+      {
+        "role": "manufacturer",
+        "name": "Example Food Industries Sdn. Bhd. (1415058-W)",
+        "address": "No. 12 Jalan Contoh, 81100 Johor Bahru, Malaysia"
+      },
+      {
+        "role": "importer",
+        "name": "Example Trading Pte. Ltd.",
+        "address": "10 Example Ave, Singapore 408000"
+      }
+    ],
+    "origin": {
+      "country": "MY",
+      "raw_text": "Product of Malaysia"
+    }
+  },
+  "evidence": [
+    {
+      "type": "community_report",
+      "provenance": "external_contributor",
+      "contributor": "github:example-contributor",
+      "reported_at": "2026-10-01",
+      "vintage_month": "2026-08"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "gtin:00000000000024",
+  "core": {
+    "regulatory_profile": "CN/GB28050-2025",
+    "net_content": [
+      {
+        "value": "52.5",
+        "unit": "g"
+      }
+    ],
+    "nutrition_declared": {
+      "basis": {
+        "value": "100",
+        "unit": "g"
+      },
+      "rows": [
+        {
+          "nutrient": "energy",
+          "value": "1380",
+          "unit": "kJ",
+          "nrv_pct": "16"
+        },
+        {
+          "nutrient": "protein",
+          "value": "4.8",
+          "unit": "g",
+          "nrv_pct": "8"
+        },
+        {
+          "nutrient": "fat_total",
+          "value": "0",
+          "unit": "g",
+          "nrv_pct": "0"
+        },
+        {
+          "nutrient": "fat_saturated",
+          "value": "0.2",
+          "unit": "g",
+          "nrv_pct": "1"
+        },
+        {
+          "nutrient": "carbs_available",
+          "value": "76.5",
+          "unit": "g",
+          "nrv_pct": "26"
+        },
+        {
+          "nutrient": "sugars_total",
+          "value": "4.2",
+          "unit": "g"
+        },
+        {
+          "nutrient": "sodium",
+          "value": "45",
+          "unit": "mg",
+          "nrv_pct": "2"
+        }
+      ]
+    },
+    "allergens_declared": {
+      "contains": [],
+      "may_contain": [
+        "milk",
+        "soy"
+      ]
+    }
+  },
+  "attributes": {
+    "product_name": [
+      {
+        "lang": "zh-Hans",
+        "text": "示例热红酒味凝胶糖果"
+      }
+    ],
+    "brand": "示例工房",
+    "net_content_label": "净含量：52.5g",
+    "ingredients_text": [
+      {
+        "lang": "zh-Hans",
+        "text": "麦芽糖醇液、异麦芽酮糖醇、明胶、浓缩红葡萄汁（≥3%）、中链甘油三酯、食品添加剂（柠檬酸、DL-苹果酸、果胶、巴西棕榈蜡）、食用香精"
+      }
+    ],
+    "allergens_raw_text": "本生产线也加工含乳制品、大豆制品的产品。",
+    "claims_text": [
+      "儿童青少年应避免过量摄入盐油糖"
+    ],
+    "product_standard": [
+      "SB/T 10021"
+    ],
+    "parties": [
+      {
+        "role": "commissioner",
+        "name": "示例工房食品（上海）有限公司",
+        "address": "上海市静安区示例路100号"
+      },
+      {
+        "role": "manufacturer",
+        "name": "示例糖果制造有限公司",
+        "address": "福建省泉州市晋江市示例工业园8号",
+        "license": "SC11335058200001"
+      }
+    ],
+    "origin": {
+      "country": "CN",
+      "region": "福建省泉州市",
+      "raw_text": "产地：福建省泉州市"
+    },
+    "shelf_life": {
+      "value": "12",
+      "unit": "month"
+    },
+    "storage_text": "请置于阴凉干燥处，避免阳光直射。"
+  },
+  "evidence": [
+    {
+      "type": "community_report",
+      "provenance": "external_contributor",
+      "contributor": "github:example-contributor",
+      "reported_at": "2026-10-01",
+      "vintage_month": "2026-09"
+    }
+  ]
+}

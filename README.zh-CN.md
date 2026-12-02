@@ -1,6 +1,6 @@
 # OpenPackagedFood (`opf`)
 
-**[English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Italiano](README.it.md)** · **[贡献指南](CONTRIBUTING.zh-CN.md)** · **[项目治理](GOVERNANCE.zh-CN.md)** · **[ODbL 指南](docs/ODbL-GUIDE.zh-CN.md)** · **[数据局限性](docs/DATA-LIMITATIONS.zh-CN.md)** · **[技术规范](spec/SPEC.md)** · **[设计规范](docs/DESIGN.md)**
+**[English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Italiano](README.it.md)** · **[贡献指南](CONTRIBUTING.zh-CN.md)** · **[实拍与建模指南](docs/CAPTURE-AND-MODELING-GUIDE.zh-CN.md)** · **[项目治理](GOVERNANCE.zh-CN.md)** · **[ODbL 指南](docs/ODbL-GUIDE.zh-CN.md)** · **[数据局限性](docs/DATA-LIMITATIONS.zh-CN.md)** · **[技术规范](spec/SPEC.md)** · **[设计规范](docs/DESIGN.md)**
 
 > 🌐 **在线查库与纯本地扫码**：[https://mickey996icu.github.io/opf-data/](https://mickey996icu.github.io/opf-data/)
 >
