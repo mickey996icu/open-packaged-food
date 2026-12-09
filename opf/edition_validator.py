@@ -502,10 +502,12 @@ def validate_edition_doc(doc: dict[str, Any]) -> list[str]:
                             )
             else:
                 snap = ev.get("snapshot_sha256")
-                if snap and isinstance(ev_id, str) and ev_id.startswith("sha256:"):
-                    if ev_id != f"sha256:{snap}":
+                vault_sha = ev.get("vault_raw_sha256")
+                allowed_shas = [s for s in (snap, vault_sha) if isinstance(s, str) and s]
+                if allowed_shas and isinstance(ev_id, str) and ev_id.startswith("sha256:"):
+                    if ev_id not in {f"sha256:{s}" for s in allowed_shas}:
                         errors.append(
-                            f"$.evidence[{e_idx}].evidence_id: sha256 evidence_id {ev_id!r} must match snapshot_sha256 {snap!r}"
+                            f"$.evidence[{e_idx}].evidence_id: sha256 evidence_id {ev_id!r} must match snapshot_sha256 or vault_raw_sha256"
                         )
 
     lifecycle = doc.get("lifecycle")

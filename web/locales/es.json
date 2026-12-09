@@ -48,7 +48,7 @@
     "groupBrand": "Marca (Múltiple)",
     "allBrands": "Todas las marcas ({count})",
     "groupExcludeAllergens": "Excluir por alérgenos declarados (Múltiple)",
-    "excludeAllergensHint": "Excluye productos cuya etiqueta declara «contiene» o «puede contener» los alérgenos seleccionados. Basado solo en el texto transcrito de la etiqueta; que no se declare no significa que no esté presente. Compruebe siempre el envase físico.",
+    "excludeAllergensHint": "Excluye productos que declaran los alérgenos seleccionados y descarta automáticamente registros sin foto cuya declaración de alérgenos no puede confirmarse. Revise siempre el envase físico.",
     "mustIncludeLabel": "Debe incluir ingrediente / INS",
     "mustIncludePlaceholder": "Ingrediente o INS (p. ej. avena, 300) + Enter…",
     "mustExcludeLabel": "Excluir ingrediente / INS",
@@ -94,7 +94,8 @@
     "mixedEvidenceShort": "pruebas mixtas",
     "mixedEvidenceTitle": "Más completa: {high} · Otra variante activa: {low}",
     "activeEditionsCount": "{count} activas",
-    "nutritionExemptShort": "Exento de tabla"
+    "nutritionExemptShort": "Exento de tabla",
+    "noPhotoShort": "Sin foto · ref."
   },
   "stats": {
     "ariaLabel": "Estadísticas de la base de datos",
@@ -209,7 +210,9 @@
     "nutritionExemptTitle": "Exento legalmente de información nutricional",
     "nutritionExemptDesc": "Este alimento envasado está legalmente exento del etiquetado nutricional obligatorio y no imprime tabla; OPF mantiene el campo vacío sin inventar ceros.",
     "nutritionExemptBasisLabel": "Base legal",
-    "allVariantsExemptNotice": "Todas las variantes activas están legalmente exentas de tabla nutricional; seleccione una variante arriba según indicadores específicos, origen o fabricante."
+    "allVariantsExemptNotice": "Todas las variantes activas están legalmente exentas de tabla nutricional; seleccione una variante arriba según indicadores específicos, origen o fabricante.",
+    "noPhotoCautionBanner": "⚠ Sin foto de etiqueta física: recopilado de información pública o reportes de texto; la fórmula puede diferir del lote actual. Verifique siempre el envase físico.",
+    "noPhotoAllergenWarning": "⚠ Sin foto de etiqueta, pueden faltar avisos de alérgenos o trazas. No confíe en este registro si tiene alergias; revise siempre el envase físico."
   },
   "seals": {
     "corroborated": {
@@ -226,7 +229,7 @@
     },
     "community_reported": {
       "label": "Solo texto (sin foto)",
-      "desc": "Texto y campos estructurados sin fotos de etiqueta adjuntas"
+      "desc": "Recopilado de información pública o reportes de texto sin foto física de la etiqueta (la fórmula y los alérgenos pueden estar incompletos o desactualizados)"
     }
   },
   "resolutions": {

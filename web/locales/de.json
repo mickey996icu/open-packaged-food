@@ -48,7 +48,7 @@
     "groupBrand": "Marke (Mehrfach)",
     "allBrands": "Alle Marken ({count})",
     "groupExcludeAllergens": "Nach deklarierten Allergenen ausschließen (Mehrfach)",
-    "excludeAllergensHint": "Schließt Produkte aus, deren Etikett die gewählten Allergene als „enthält“ oder „kann enthalten“ angibt. Nur auf Basis des transkribierten Etikettentexts; fehlende Angabe bedeutet nicht, dass das Allergen fehlt. Maßgeblich ist die Verpackung in der Hand.",
+    "excludeAllergensHint": "Schließt Produkte mit deklarierten Allergenen/Spuren sowie fotolose Referenzeinträge (ohne bestätigte Allergenangaben) automatisch aus. Stets die Originalverpackung prüfen.",
     "mustIncludeLabel": "Muss Zutat / INS enthalten",
     "mustIncludePlaceholder": "Zutat oder INS-Nr. (z. B. Hafer, 300) + Enter…",
     "mustExcludeLabel": "Zutat / INS ausschließen",
@@ -94,7 +94,8 @@
     "mixedEvidenceShort": "gemischte Nachweisformen",
     "mixedEvidenceTitle": "Umfangreichste Form: {high} · Andere aktive Variante: {low}",
     "activeEditionsCount": "{count} aktiv",
-    "nutritionExemptShort": "Nährwertbefreit"
+    "nutritionExemptShort": "Nährwertbefreit",
+    "noPhotoShort": "Ohne Foto · Ref."
   },
   "stats": {
     "ariaLabel": "Datenbank-Statistiken",
@@ -209,7 +210,9 @@
     "nutritionExemptTitle": "Gesetzlich von der Nährwertdeklaration befreit",
     "nutritionExemptDesc": "Dieses vorverpackte Lebensmittel ist nach geltendem Recht von der verpflichtenden Nährwerttabelle befreit; OPF übernimmt keine erfundenen Nullwerte.",
     "nutritionExemptBasisLabel": "Rechtsgrundlage",
-    "allVariantsExemptNotice": "Alle aktiven Varianten sind gesetzlich von der Nährwerttabelle befreit; wählen Sie oben anhand von Kennwerten, Herkunft, Hersteller oder Packmittelcode eine Variante."
+    "allVariantsExemptNotice": "Alle aktiven Varianten sind gesetzlich von der Nährwerttabelle befreit; wählen Sie oben anhand von Kennwerten, Herkunft, Hersteller oder Packmittelcode eine Variante.",
+    "noPhotoCautionBanner": "⚠ Kein Etikettenfoto: Aus öffentlichen Produktangaben oder Textmeldungen zusammengestellt; Rezeptur kann von aktuellen Chargen abweichen. Stets die Originalverpackung prüfen.",
+    "noPhotoAllergenWarning": "⚠ Ohne Etikettenfoto können Allergen- und Spuren-Hinweise fehlen. Bei Allergien nicht auf diesen Eintrag verlassen — stets die Originalverpackung prüfen."
   },
   "seals": {
     "corroborated": {
@@ -226,7 +229,7 @@
     },
     "community_reported": {
       "label": "Nur Textbericht (ohne Foto)",
-      "desc": "Nur Text- und Strukturangaben ohne beigefügte Etikettfotos"
+      "desc": "Aus öffentlichen Produktangaben oder Textmeldungen ohne physisches Etikettenfoto erfasst (Rezeptur und Allergenangaben können unvollständig oder veraltet sein)"
     }
   },
   "resolutions": {

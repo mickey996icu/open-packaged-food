@@ -495,6 +495,8 @@ def build_compact_doc(
         "brand": rep_attrs["brand"],
         "product_name": product_name_list,
     }
+    if active_editions and evidence_summary.get("highest_active") == "community_reported":
+        compact["unverified"] = True
     if product_meta.get("aliases"):
         compact["aliases"] = list(product_meta["aliases"])
     if norm_redirects:

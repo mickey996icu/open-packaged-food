@@ -18,7 +18,7 @@ Automated CI (`validate`, `validate-media`, `check-media-refs`, `check-pr-meta`)
 | **4. 100% Verbatim Evidence** | Copying net weight or claims from web listings without a crop, rewriting printed numbers, or fabricating all-zero nutrient tables. | Every recorded field appears verbatim in submitted crops; leave `"net_content": []` empty when back-only crops carry no net weight. |
 | **5. Zero Transcription Errors** | Typos in ingredients, missing printed allergens/`SC`/standards, or placing corporate/tax IDs in `parties[].license`. | Exact transcription of ingredients, allergens, standards, and parties; corporate/tax IDs (SSM/UEN/CNPJ) stay in `parties[].name`. |
 | **6. Import Stickers & GTINs** | Splicing an import over-sticker name onto the foreign base nutrition panel, or using a synthetic `opf:` ID when a GTIN barcode exists. | Import compliance stickers get their own market track (e.g. `HK/default` + `HK/CFS-132W`) recorded entirely from the sticker; `opf:` IDs require confirming no GTIN exists anywhere on the pack. |
-| **7. Photo Evidence** | Photo-less `community_report` claiming `GB28050-2025`, `claims_text`, `packaging_code`, or exhibiting logical gaps. | Retail submissions include `label_photo` WebP crops sharing a consistent `specimen_id` per physical package. |
+| **7. Photo Evidence** | External PR submitting photo-less `community_report` claiming `GB28050-2025`, marketing `claims_text`, `packaging_code`, or logical gaps. | Community submissions include `label_photo` WebP crops; maintainer cold-start photo-less compilations record pure factual fields only (zero web images, zero marketing `claims_text`, no `vintage_month`/`packaging_code`, passing macro-energy checks). |
 
 ---
 

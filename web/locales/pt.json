@@ -48,7 +48,7 @@
     "groupBrand": "Marca (Múltipla)",
     "allBrands": "Todas as marcas ({count})",
     "groupExcludeAllergens": "Excluir por alergênicos declarados (Múltiplo)",
-    "excludeAllergensHint": "Exclui produtos cujo rótulo declara «contém» ou «pode conter» os alergênicos selecionados. Baseado apenas no texto transcrito do rótulo; ausência de declaração não garante ausência física. Confira sempre a embalagem em mãos.",
+    "excludeAllergensHint": "Exclui produtos que declaram os alergênicos selecionados e remove automaticamente registros sem foto cuja declaração de alergênicos não pode ser confirmada. Confira sempre a embalagem física.",
     "mustIncludeLabel": "Deve conter ingrediente / INS",
     "mustIncludePlaceholder": "Ingrediente ou INS (ex.: aveia, 330) + Enter…",
     "mustExcludeLabel": "Excluir ingrediente / INS",
@@ -94,7 +94,8 @@
     "mixedEvidenceShort": "evidência mista",
     "mixedEvidenceTitle": "Mais completa: {high} · Outra variante ativa: {low}",
     "activeEditionsCount": "{count} ativas",
-    "nutritionExemptShort": "Isento de tabela"
+    "nutritionExemptShort": "Isento de tabela",
+    "noPhotoShort": "Sem foto · ref."
   },
   "stats": {
     "ariaLabel": "Estatísticas do banco de dados",
@@ -209,7 +210,9 @@
     "nutritionExemptTitle": "Isento legalmente de tabela nutricional",
     "nutritionExemptDesc": "Este alimento embalado é legalmente isento de rotulagem nutricional obrigatória e não imprime tabela; o OPF mantém o campo vazio sem inventar zeros.",
     "nutritionExemptBasisLabel": "Base legal",
-    "allVariantsExemptNotice": "Todas as variantes ativas são legalmente isentas de tabela nutricional; selecione uma variante acima conforme indicadores específicos, origem ou fabricante."
+    "allVariantsExemptNotice": "Todas as variantes ativas são legalmente isentas de tabela nutricional; selecione uma variante acima conforme indicadores específicos, origem ou fabricante.",
+    "noPhotoCautionBanner": "⚠ Sem foto física do rótulo: compilado de informações públicas ou relatos em texto; a fórmula pode divergir do lote atual. Confira sempre a embalagem física.",
+    "noPhotoAllergenWarning": "⚠ Sem foto do rótulo, avisos de alergênicos e contaminação cruzada podem estar ausentes. Pessoas alérgicas devem conferir obrigatoriamente a embalagem física."
   },
   "seals": {
     "corroborated": {
@@ -226,7 +229,7 @@
     },
     "community_reported": {
       "label": "Apenas texto (sem foto)",
-      "desc": "Texto e campos estruturados enviados sem fotos de rótulo"
+      "desc": "Compilado de informações públicas ou relatos em texto sem foto física do rótulo (fórmula e avisos de alergênicos podem estar incompletos ou defasados)"
     }
   },
   "resolutions": {

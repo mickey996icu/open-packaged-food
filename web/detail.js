@@ -193,30 +193,22 @@
         .join("")}</div>`;
     }
 
+    function formatSpecialIndicatorCore(s, unitPart) {
+      if (!s) return "";
+      if (s.tolerance !== undefined && s.tolerance !== null && s.tolerance !== "") return `${s.value}±${s.tolerance}${unitPart}`;
+      if (s.value_max !== undefined && s.value_max !== null && s.value_max !== "") return `${s.value}–${s.value_max}${unitPart}`;
+      const q = s.qualifier && s.qualifier !== "=" ? s.qualifier : "";
+      return `${q}${s.value}${unitPart}`;
+    }
+
     function formatSpecialIndicatorValueHtml(s) {
       if (!s) return "";
       const unitHtml = s.unit ? `<span class="kpi-unit">${esc(s.unit)}</span>` : "";
-      if (s.tolerance !== undefined && s.tolerance !== null && s.tolerance !== "") {
-        return `${esc(s.value)}±${esc(s.tolerance)}${unitHtml}`;
-      }
-      if (s.value_max !== undefined && s.value_max !== null && s.value_max !== "") {
-        return `${esc(s.value)}–${esc(s.value_max)}${unitHtml}`;
-      }
-      const q = s.qualifier && s.qualifier !== "=" ? s.qualifier : "";
-      return `${esc(q)}${esc(s.value)}${unitHtml}`;
+      return `${esc(formatSpecialIndicatorCore(s, ""))}${unitHtml}`;
     }
 
     function formatSpecialIndicator(s) {
-      if (!s) return "";
-      const unitSuffix = s.unit ? ` ${s.unit}` : "";
-      if (s.tolerance !== undefined && s.tolerance !== null && s.tolerance !== "") {
-        return `${s.name} ${s.value}±${s.tolerance}${unitSuffix}`;
-      }
-      if (s.value_max !== undefined && s.value_max !== null && s.value_max !== "") {
-        return `${s.name} ${s.value}–${s.value_max}${unitSuffix}`;
-      }
-      const q = s.qualifier && s.qualifier !== "=" ? s.qualifier : "";
-      return `${s.name} ${q}${s.value}${unitSuffix}`;
+      return s ? `${s.name} ${formatSpecialIndicatorCore(s, s.unit ? ` ${s.unit}` : "")}` : "";
     }
 
     function translateExemptionCategory(cat) {
@@ -304,7 +296,7 @@
       return translated !== `allergens.${code}` ? translated : code;
     }
 
-    function renderIngredientHighlights(norm) {
+    function renderIngredientHighlights(norm, evidenceLevel) {
       const alg = norm.allergens || {};
       const decl = alg.declared_contains || (!alg.inferred_from_ingredients ? alg.contains || [] : []);
       const inferred = (alg.inferred_from_ingredients || []).filter((x) => !(decl || []).includes(x));
@@ -324,7 +316,10 @@
       if (insList.length) {
         rows.push(`<div class="summary-kv-row"><span class="summary-kv-label">${esc(t("detail.additivePrefix"))}</span><div class="chip-cluster">${insList.map((c) => `<span class="meta-tag"><span>INS ${esc(c)}</span></span>`).join("")}</div></div>`);
       }
-      return rows.length ? `<div class="summary-kv-list">${rows.join("")}</div>` : "";
+      const warnHtml = evidenceLevel === "community_reported"
+        ? `<div class="archival-banner emphasis" style="margin-top:8px;"><span>${esc(t("detail.noPhotoAllergenWarning"))}</span></div>`
+        : "";
+      return `${rows.length ? `<div class="summary-kv-list">${rows.join("")}</div>` : ""}${warnHtml}`;
     }
 
     function formatPartyRole(role) {
@@ -541,6 +536,7 @@
       $("#detail").innerHTML = `
         <div class="mobile-back-bar"><button type="button" class="chip" id="mobile-back-btn"><span class="ink-ui">${esc(t("detail.backToCatalog"))}</span></button></div>
         ${redirectedFromId ? `<div class="archival-banner emphasis"><span>${esc(t("detail.redirectNotice", { from: redirectedFromId, to: compact.active_edition_ids[0] || item.id }))}</span></div>` : ""}
+        ${compact.evidence_summary && compact.evidence_summary.lowest_active === "community_reported" ? `<div class="archival-banner emphasis"><span>${esc(t("detail.noPhotoCautionBanner"))}</span></div>` : ""}
         <div class="card-topbar">
           <div class="call-number-block">
             <strong>${esc(item.id)}</strong>
@@ -616,7 +612,7 @@
           )
           .join("")}
         ${attrs.allergens_raw_text ? `<div class="verbatim-box" style="font-size:0.98rem;color:var(--md-on-surface-variant);"><span class="verbatim-ink">${esc(attrs.allergens_raw_text)}</span></div>` : ""}
-        ${renderIngredientHighlights(norm)}
+        ${renderIngredientHighlights(norm, ed.evidence_level)}
         ${
           treesToRender.length
             ? `<details class="clean-fold">
@@ -731,6 +727,9 @@
       let topBanners = "";
       if (redirectedFromId) {
         topBanners += `<div class="archival-banner emphasis"><span>${esc(t("detail.redirectNotice", { from: redirectedFromId, to: ed.edition_id }))}</span></div>`;
+      }
+      if (ed.evidence_level === "community_reported") {
+        topBanners += `<div class="archival-banner emphasis"><span>${esc(t("detail.noPhotoCautionBanner"))}</span></div>`;
       }
       if (compact.resolution === "divergent") {
         topBanners += `<div class="mode-switch-bar">

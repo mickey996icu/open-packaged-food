@@ -48,7 +48,7 @@
     "groupBrand": "Brand (Multi)",
     "allBrands": "All Brands ({count})",
     "groupExcludeAllergens": "Exclude by Declared Allergens (Multi)",
-    "excludeAllergensHint": "Excludes products whose label declares 'contains' or 'may contain' for the selected allergens. Based on transcribed label text only; no declaration does not mean the allergen is absent. Always check the physical package.",
+    "excludeAllergensHint": "Excludes products declaring 'contains' or 'may contain' for selected allergens, and automatically excludes photo-less records whose allergen statements cannot be confirmed. Always check the physical package.",
     "mustIncludeLabel": "Must Include Ingredient / INS",
     "mustIncludePlaceholder": "Ingredient or INS (e.g. oats, 300) + Enter…",
     "mustExcludeLabel": "Exclude Ingredient / INS",
@@ -94,7 +94,8 @@
     "mixedEvidenceShort": "mixed evidence forms",
     "mixedEvidenceTitle": "Most photo submissions: {high} · Other active variant: {low}",
     "activeEditionsCount": "{count} active",
-    "nutritionExemptShort": "Nutrition Exempt"
+    "nutritionExemptShort": "Nutrition Exempt",
+    "noPhotoShort": "No photo · ref"
   },
   "stats": {
     "ariaLabel": "Database Statistics",
@@ -209,7 +210,9 @@
     "nutritionExemptTitle": "Legally Exempt from Nutrition Panel",
     "nutritionExemptDesc": "This packaged food is legally exempt from mandatory nutrition labeling in its jurisdiction and prints no nutrition table; OPF preserves the blank rather than fabricating all-zero values.",
     "nutritionExemptBasisLabel": "Legal Basis",
-    "allVariantsExemptNotice": "All active variants are legally exempt from mandatory nutrition panels; select a concrete variant above by special indicators, origin, manufacturer, or packaging code."
+    "allVariantsExemptNotice": "All active variants are legally exempt from mandatory nutrition panels; select a concrete variant above by special indicators, origin, manufacturer, or packaging code.",
+    "noPhotoCautionBanner": "⚠ No physical label photo: compiled from public product info or text reports without photo verification; formulation may lag behind current batches. Always rely on the physical package.",
+    "noPhotoAllergenWarning": "⚠ No physical label photo — printed allergen and shared-line statements may be missing. Do not rely on this entry for food allergies; check the physical package."
   },
   "seals": {
     "corroborated": {
@@ -226,7 +229,7 @@
     },
     "community_reported": {
       "label": "Text report only (no photo)",
-      "desc": "Text and structured fields recorded without accompanying label photos"
+      "desc": "Compiled from public product info or contributor text reports without accompanying physical label photos (formulation and allergen notices may lag or be incomplete)"
     }
   },
   "resolutions": {

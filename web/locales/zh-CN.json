@@ -48,7 +48,7 @@
     "groupBrand": "品牌（多选）",
     "allBrands": "全部品牌 ({count})",
     "groupExcludeAllergens": "按包装标示排除致敏原（多选）",
-    "excludeAllergensHint": "排除包装标示「含有」或「可能含有」所选致敏原的商品。仅依据包装文字转录，未标示不代表不含，请以手头实物包装为准",
+    "excludeAllergensHint": "排除包装标示「含有」或「可能含有」所选致敏原的商品，并自动排除无标签照片（未确认致敏原）的参考记录。仅依据文字转录，请以手头实物包装为准",
     "mustIncludeLabel": "必须包含配料 / INS",
     "mustIncludePlaceholder": "输入配料词或 INS 号（如 生牛乳、300）…",
     "mustExcludeLabel": "排除配料 / INS",
@@ -94,7 +94,8 @@
     "mixedEvidenceShort": "变体证据形态不同",
     "mixedEvidenceTitle": "多照片变体：{high} · 其余活跃变体：{low}",
     "activeEditionsCount": "{count} 个活跃版",
-    "nutritionExemptShort": "豁免营养表"
+    "nutritionExemptShort": "豁免营养表",
+    "noPhotoShort": "无照片·参考"
   },
   "stats": {
     "ariaLabel": "数据库统计概览",
@@ -209,7 +210,9 @@
     "nutritionExemptTitle": "法定豁免营养成分表",
     "nutritionExemptDesc": "该预包装食品依据对应法域法规豁免强制标示营养成分表，包装未印营养表；OPF 保持原始空白，不编造全 0 数值。",
     "nutritionExemptBasisLabel": "豁免法规依据",
-    "allVariantsExemptNotice": "当前所有活跃变体均依法豁免营养成分表，请依据上方特征指标、产地、生产商或包材信息选择具体变体。"
+    "allVariantsExemptNotice": "当前所有活跃变体均依法豁免营养成分表，请依据上方特征指标、产地、生产商或包材信息选择具体变体。",
+    "noPhotoCautionBanner": "⚠ 暂无实物标签照片：本记录基于公开商品信息或文字提报整理，未经实物照片核对，配方可能滞后于当前在售批次；一切以手头实物包装为准。",
+    "noPhotoAllergenWarning": "⚠ 无实物标签照片，包装致敏原声明及产线共线提示可能缺失，过敏人群请勿以此为准，务必核对实物包装。"
   },
   "seals": {
     "corroborated": {
@@ -226,7 +229,7 @@
     },
     "community_reported": {
       "label": "仅有文字报告，无照片",
-      "desc": "仅由贡献者录入了文字与结构信息，尚未附带标签照片"
+      "desc": "基于公开商品信息或贡献者文字整理，尚未附带实物标签照片（配方与致敏原可能滞后或缺失，仅供参考）"
     }
   },
   "resolutions": {

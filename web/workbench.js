@@ -464,6 +464,9 @@
         if (filter.namespaces.length && !filter.namespaces.includes(i.namespace)) return false;
         if (filter.brands.length && !filter.brands.includes(i.brand_slug || i.brand)) return false;
         if (filter.excludeAllergens.length) {
+          if (i.evidence_level === "community_reported" || i.lowest_active_evidence_level === "community_reported") {
+            return false;
+          }
           const hitContain = i.allergens_contains || [];
           const hitMay = i.allergens_may_contain || [];
           if (filter.excludeAllergens.some((alg) => hitContain.includes(alg) || hitMay.includes(alg))) return false;

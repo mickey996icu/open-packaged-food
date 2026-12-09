@@ -48,7 +48,7 @@
     "groupBrand": "Marque (Multiple)",
     "allBrands": "Toutes les marques ({count})",
     "groupExcludeAllergens": "Exclure selon les allergènes déclarés (multiple)",
-    "excludeAllergensHint": "Exclut les produits dont l'étiquette déclare « contient » ou « peut contenir » pour les allergènes sélectionnés. Fondé uniquement sur le texte transcrit de l'étiquette ; l'absence de mention ne signifie pas l'absence de l'allergène. Vérifiez toujours l'emballage en main.",
+    "excludeAllergensHint": "Exclut les produits déclarant ces allergènes/traces ainsi que les fiches sans photo (dont les mentions d’allergènes ne sont pas confirmées). Vérifiez toujours l’emballage réel.",
     "mustIncludeLabel": "Doit contenir ingrédient / INS",
     "mustIncludePlaceholder": "Ingrédient ou n° INS (ex. avoine, 300) + Entrée…",
     "mustExcludeLabel": "Exclure ingrédient / INS",
@@ -94,7 +94,8 @@
     "mixedEvidenceShort": "preuves mixtes",
     "mixedEvidenceTitle": "Plus complète : {high} · Autre variante active : {low}",
     "activeEditionsCount": "{count} active(s)",
-    "nutritionExemptShort": "Exempté de tableau"
+    "nutritionExemptShort": "Exempté de tableau",
+    "noPhotoShort": "Sans photo · réf."
   },
   "stats": {
     "ariaLabel": "Statistiques de la base",
@@ -209,7 +210,9 @@
     "nutritionExemptTitle": "Exempté légalement de déclaration nutritionnelle",
     "nutritionExemptDesc": "Cette denrée préemballée est dispensée de tableau nutritionnel obligatoire par la réglementation applicable ; OPF ne fabrique aucune valeur zéro fictive.",
     "nutritionExemptBasisLabel": "Base réglementaire",
-    "allVariantsExemptNotice": "Toutes les variantes actives sont légalement dispensées de tableau nutritionnel ; sélectionnez une variante ci-dessus selon les indicateurs spécifiques, l'origine ou le fabricant."
+    "allVariantsExemptNotice": "Toutes les variantes actives sont légalement dispensées de tableau nutritionnel ; sélectionnez une variante ci-dessus selon les indicateurs spécifiques, l'origine ou le fabricant.",
+    "noPhotoCautionBanner": "⚠ Aucune photo d’étiquette : compilé à partir d’informations publiques ou de signalements texte ; la recette peut différer des lots actuels. Vérifiez toujours l’emballage réel.",
+    "noPhotoAllergenWarning": "⚠ Sans photo d’étiquette, les mentions d’allergènes et de traces peuvent manquer. En cas d’allergie, vérifiez impérativement l’emballage réel."
   },
   "seals": {
     "corroborated": {
@@ -226,7 +229,7 @@
     },
     "community_reported": {
       "label": "Texte seul (sans photo)",
-      "desc": "Mentions et champs structurés saisis sans photo d'étiquette"
+      "desc": "Compilé à partir d’informations publiques ou de signalements texte sans photo d’étiquette réelle (recette et allergènes potentiellement incomplets ou antérieurs)"
     }
   },
   "resolutions": {

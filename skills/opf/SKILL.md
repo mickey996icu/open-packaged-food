@@ -56,7 +56,7 @@ description: Queries, verifies, disambiguates, and contributes industrial packag
      - `corroborated` -> *"label photos from 2 or more accounts"* / *"有 2 个以上账号上传过标签照片"*
      - `verified` -> *"1 label photo submitted"* / *"有 1 份标签照片"* (does NOT prove transcription matches the photo)
      - `official_registry_imported` -> *"From public official registry"* / *"来自官方公开信息"*
-     - `community_reported` -> *"Text report only (no photo)"* / *"仅有文字报告，无照片"*
+     - `community_reported` -> *"Text report only (no photo)"* / *"仅有文字报告，无照片"* (when Compact API emits `"unverified": true` or `evidence_level == "community_reported"`, state upfront in the first sentence that this entry is a photo-less cold-start reference that may lag behind current batches and omit back-of-pack allergen/shared-line notices)
    - Describe `t_active` using `t_active_basis` (or presence of `vintage_month`): *"Latest package vintage seen: YYYY-MM (formulation may have changed since)"* when `vintage_month` exists; otherwise *"Earliest reported: YYYY-MM"*.
    - Report `{"qualifier": "<", "basis": "regulatory_upper_bound", ...}` explicitly as **`< value unit` (regulatory rounding upper bound)**, never exact `0`. Surface `quality_flags` clearly.
    - When `nutrition_exemption` is present (and `normalized.nutrients` is `{}` / `NUTRITION_LABEL_EXEMPT` in `quality_flags`), explain that the product is **legally exempt from mandatory nutrition labeling** and prints no nutrition table (never treat `{}` as `0 kcal`); surface `special_indicators` (e.g. mineral ions, pH, tea polyphenols) and `quality_grade` if present.
@@ -189,7 +189,7 @@ Pick the active submission path cleanly:
 - **Optional One-Step Automation (`uvx` + `gh` CLI)**:
   Developers who already have `uvx` and an authenticated `gh` session (`gh auth status`) may optionally use `opf pr` instead of manual `git` branching/pushing:
   ```bash
-  uvx --from git+https://github.com/mickey996icu/open-packaged-food@v0.3.7 \
+  uvx --from git+https://github.com/mickey996icu/open-packaged-food@v0.3.8 \
     opf pr --input draft.json \
     --photo nutrition_table=crop_nutrition.jpg \
     --photo ingredients_box=crop_ingredients.jpg \
@@ -208,7 +208,7 @@ Pick the active submission path cleanly:
 When working inside local checkouts (`./open-packaged-food/bin/opf` or via `uvx`):
 - `opf parse-ingredients --lang zh-Hans --profile CN/GB28050-2011 "<text>"` — verify monotonic span-free AST (`--with-spans` for offsets)
 - `opf sanitize-media <img...> --media-root opf-media` — transcode to `<= 1000px` EXIF-free content-addressed WebP (`--lossless-only` for legacy raw strip)
-- `opf submit --input draft.json --out-dir opf-data/products [--photo region=img] [--media-out-dir opf-media] [--provenance external_contributor|...] [--agreement-ref REF]`
+- `opf submit --input draft.json --out-dir opf-data/products [--photo region=img] [--media-out-dir opf-media] [--vault-file ref_img --l0-vault-dir private_vault] [--provenance external_contributor|...] [--agreement-ref REF]`
 - `opf retrack` / `opf merge` / `opf lifecycle` — manage track splits, duplicate `EditionRedirect` stubs, `discontinued`/`retracted`
 - `opf validate opf-data/products` — schema v0.3, GS1, DAG, patch replay, dual-layer `provenance`, `agreement_ref`, and privacy checks (pure stdlib)
 - `opf validate-media opf-media` — pure-stdlib WebP dimension/EXIF/SHA-256 verification

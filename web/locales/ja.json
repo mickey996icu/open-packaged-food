@@ -48,7 +48,7 @@
     "groupBrand": "ブランド（複数選択）",
     "allBrands": "すべてのブランド ({count})",
     "groupExcludeAllergens": "表示アレルゲンで除外（複数選択）",
-    "excludeAllergensHint": "選択したアレルゲンを包装に「含む」または「含む可能性がある」と表示している商品を除外します。包装の文字を書き起こした情報のみに基づくため、表示がないことはアレルゲンを含まないことを意味しません。必ず手元の実物の包装で確認してください。",
+    "excludeAllergensHint": "選択したアレルゲンの「含む」「含む可能性」表示がある商品を除外し、アレルゲン表示を写真で確認できない写真なし参考記録も自動除外します。必ず手元のパッケージ現物をご確認ください。",
     "mustIncludeLabel": "必須原材料 / INS",
     "mustIncludePlaceholder": "原材料名または INS 番号（例：抹茶、300）+ Enter…",
     "mustExcludeLabel": "除外原材料 / INS",
@@ -94,7 +94,8 @@
     "mixedEvidenceShort": "証拠形式が混在",
     "mixedEvidenceTitle": "上位証拠形式：{high} · 他の現役版：{low}",
     "activeEditionsCount": "{count} 件の現役版",
-    "nutritionExemptShort": "栄養表示省略対象"
+    "nutritionExemptShort": "栄養表示省略対象",
+    "noPhotoShort": "写真なし・参考"
   },
   "stats": {
     "ariaLabel": "データベース統計概要",
@@ -209,7 +210,9 @@
     "nutritionExemptTitle": "法令による栄養成分表示の省略対象",
     "nutritionExemptDesc": "本品は該当法域の規定により栄養成分表示が免除されており、パッケージに栄養成分表は印字されていません。OPF では架空の 0 値を補わず空白のまま記録します。",
     "nutritionExemptBasisLabel": "根拠法令・規定",
-    "allVariantsExemptNotice": "有効な全バリアントが栄養成分表示の省略対象です。上の特徴指標・原産地・製造所・包材記号から該当バリアントを選択してください。"
+    "allVariantsExemptNotice": "有効な全バリアントが栄養成分表示の省略対象です。上の特徴指標・原産地・製造所・包材記号から該当バリアントを選択してください。",
+    "noPhotoCautionBanner": "⚠ 実物ラベル写真なし：公開商品情報またはテキスト報告に基づく参考記録であり、現行ロットと異なる場合があります。必ず手元のパッケージ現物をご確認ください。",
+    "noPhotoAllergenWarning": "⚠ 実物ラベル写真がないため、アレルゲン表示やコンタミネーション注意喚起が欠落している可能性があります。アレルギーをお持ちの方は必ず現物表示をご確認ください。"
   },
   "seals": {
     "corroborated": {
@@ -226,7 +229,7 @@
     },
     "community_reported": {
       "label": "文字情報のみ（写真なし）",
-      "desc": "文字と構造データのみで、ラベル写真は添付されていません"
+      "desc": "公開商品情報またはテキスト報告に基づく記録で、実物ラベル写真は未添付です（現行配合やアレルゲン表示と異なる場合があります）"
     }
   },
   "resolutions": {

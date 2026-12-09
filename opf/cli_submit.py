@@ -87,8 +87,9 @@ def _prepare_candidate_from_draft(
                     ev["specimen_id"] = shared_specimen
         else:
             if not ev.get("evidence_id"):
-                if ev.get("snapshot_sha256"):
-                    ev["evidence_id"] = f"sha256:{ev['snapshot_sha256']}"
+                anchor_sha = ev.get("snapshot_sha256") or ev.get("vault_raw_sha256")
+                if anchor_sha:
+                    ev["evidence_id"] = f"sha256:{anchor_sha}"
                 else:
                     ev["evidence_id"] = f"ev:{generate_ulid()}"
 
@@ -557,16 +558,20 @@ def execute_submit(args: argparse.Namespace) -> tuple[int, dict[str, Any]]:
 
 def cmd_submit(args: argparse.Namespace) -> int:
     photo_specs = getattr(args, "photo", None) or []
+    vault_files = getattr(args, "vault_file", None) or []
+    l0_vault_raw = getattr(args, "l0_vault_dir", None)
     media_out_raw = getattr(args, "media_out_dir", None)
     media_stage_raw = getattr(args, "media_stage_dir", None)
     vintage_month = getattr(args, "vintage_month", None)
 
-    if photo_specs or media_out_raw or media_stage_raw or vintage_month:
+    if photo_specs or vault_files or l0_vault_raw or media_out_raw or media_stage_raw or vintage_month:
         with tempfile.TemporaryDirectory(prefix="opf-submit-") as tmp:
             tmp_path = Path(tmp)
             prep_path, staged_blobs, errs = prepare_submission_inputs(
                 Path(args.input),
                 photo_specs=photo_specs,
+                vault_files=vault_files,
+                l0_vault_dir=Path(l0_vault_raw) if l0_vault_raw else None,
                 media_stage_root=None,
                 media_out_dir=Path(media_out_raw) if media_out_raw else None,
                 media_stage_dir=Path(media_stage_raw) if media_stage_raw else None,
@@ -622,6 +627,15 @@ def register_submit_subparser(sub: argparse._SubParsersAction) -> None:
         "--photo",
         action="append",
         help="Cropped label photo '<region>=<path>' (repeatable; transcodes to <=1000px EXIF-free WebP)",
+    )
+    p_sub.add_argument(
+        "--vault-file",
+        action="append",
+        help="Private L0 reference screenshot/file (records vault_raw_sha256 only; never published to opf-media)",
+    )
+    p_sub.add_argument(
+        "--l0-vault-dir",
+        help="Optional local private L0 vault root to archive --vault-file blobs by SHA-256",
     )
     p_sub.add_argument("--media-out-dir", help="Optional content-addressed media root to write WebP crops")
     p_sub.add_argument("--media-stage-dir", help="Optional directory containing pre-sanitized WebP files")

@@ -458,7 +458,7 @@ function renderEntryCardHtml(i) {
     <div class="entry-title">${esc(cleanName)}</div>
     <div class="imprint">
       <span>${esc(metaParts.join(" · "))}</span>
-      ${i.resolution === "divergent" ? renderResolutionBadge("divergent", true) : ""}
+      ${i.resolution === "divergent" ? renderResolutionBadge("divergent", true) : i.evidence_level === "community_reported" ? `<span class="meta-tag"><span>${esc(t("search.noPhotoShort"))}</span></span>` : ""}
     </div>
   </button>`;
 }

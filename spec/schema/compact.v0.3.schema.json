@@ -971,6 +971,9 @@
         "evidence_summary": {
           "$ref": "#/$defs/EvidenceSummary"
         },
+        "unverified": {
+          "type": "boolean"
+        },
         "brand": {
           "type": "string",
           "minLength": 1
@@ -1148,6 +1151,9 @@
         "evidence_summary": {
           "$ref": "#/$defs/EvidenceSummary"
         },
+        "unverified": {
+          "type": "boolean"
+        },
         "brand": {
           "type": "string",
           "minLength": 1
@@ -1313,6 +1319,9 @@
         },
         "evidence_summary": {
           "$ref": "#/$defs/EvidenceSummary"
+        },
+        "unverified": {
+          "type": "boolean"
         },
         "brand": {
           "type": "string",

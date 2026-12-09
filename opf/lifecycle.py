@@ -149,8 +149,17 @@ def derive_editions_lifecycle(editions: list[dict[str, Any]]) -> dict[str, dict[
             remaining_by_track.setdefault(track, []).append(ed)
 
     for _track, candidates in remaining_by_track.items():
+        has_substantiated = any(
+            ev_level_map[c["edition_id"]] in ("corroborated", "verified", "official_registry_imported")
+            for c in candidates
+        )
+        head_pool = (
+            [c for c in candidates if ev_level_map[c["edition_id"]] != "community_reported"]
+            if has_substantiated
+            else candidates
+        )
         head = max(
-            candidates,
+            head_pool,
             key=lambda e: (
                 t_active_map[e["edition_id"]],
                 _extract_standard_year(e),
@@ -164,6 +173,13 @@ def derive_editions_lifecycle(editions: list[dict[str, Any]]) -> dict[str, dict[
         for ed in candidates:
             eid = ed["edition_id"]
             if eid == head_id:
+                continue
+            if (
+                has_substantiated
+                and ev_level_map[eid] == "community_reported"
+                and t_active_basis_map[eid] != "vintage_month"
+            ):
+                status_map[eid] = "stale"
                 continue
             gap = _months_between(t_active_map[eid], head_t)
             window = compute_stale_window_months(ed)

@@ -186,6 +186,8 @@ def prepare_submission_inputs(
     draft_path: Path,
     *,
     photo_specs: list[str] | None = None,
+    vault_files: list[str] | None = None,
+    l0_vault_dir: Path | None = None,
     media_stage_root: Path | None = None,
     media_out_dir: Path | None = None,
     media_stage_dir: Path | None = None,
@@ -312,9 +314,52 @@ def prepare_submission_inputs(
 
     if vintage_month:
         for ev in ev_list:
-            if isinstance(ev, dict) and not ev.get("vintage_month"):
+            if isinstance(ev, dict) and ev.get("type") == "label_photo" and not ev.get("vintage_month"):
                 ev["vintage_month"] = vintage_month
                 modified_draft = True
+
+    raw_vault_paths = [Path(p.strip()) for p in (vault_files or []) if str(p).strip()]
+    if raw_vault_paths:
+        if len(ev_list) == 1 and isinstance(ev_list[0], dict):
+            only_ev = ev_list[0]
+            if (
+                only_ev.get("type") == "community_report"
+                and not only_ev.get("vault_raw_sha256")
+                and not only_ev.get("snapshot_sha256")
+                and not only_ev.get("evidence_id")
+            ):
+                ev_list = []
+        seen_vault_sha: set[str] = {
+            str(ev.get("vault_raw_sha256"))
+            for ev in ev_list
+            if isinstance(ev, dict) and ev.get("vault_raw_sha256")
+        }
+        for vf_path in raw_vault_paths:
+            if not vf_path.is_file():
+                return draft_path, [], [f"Vault file not found: {vf_path}"]
+            raw_bytes = vf_path.read_bytes()
+            v_sha = hashlib.sha256(raw_bytes).hexdigest()
+            if l0_vault_dir is not None:
+                ext = vf_path.suffix.lower() if vf_path.suffix else ".bin"
+                v_dest = Path(l0_vault_dir) / "vault" / v_sha[0:2] / v_sha[2:4] / f"{v_sha}{ext}"
+                v_dest.parent.mkdir(parents=True, exist_ok=True)
+                if not v_dest.exists():
+                    v_dest.write_bytes(raw_bytes)
+            if v_sha in seen_vault_sha:
+                continue
+            seen_vault_sha.add(v_sha)
+            v_ev: dict[str, Any] = {
+                "evidence_id": f"sha256:{v_sha}",
+                "type": "community_report",
+                "provenance": inferred_provenance,
+                "vault_raw_sha256": v_sha,
+                "contributor": inferred_contributor,
+                "reported_at": today_ymd(),
+            }
+            if inferred_agreement_ref:
+                v_ev["agreement_ref"] = inferred_agreement_ref
+            ev_list.append(v_ev)
+            modified_draft = True
 
     if modified_draft:
         draft_copy = copy.deepcopy(draft_obj)

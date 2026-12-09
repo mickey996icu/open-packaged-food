@@ -48,7 +48,7 @@
     "groupBrand": "브랜드 (다중)",
     "allBrands": "전체 브랜드 ({count})",
     "groupExcludeAllergens": "표기된 알레르기 유발물질 제외 (다중)",
-    "excludeAllergensHint": "라벨에 해당 알레르기 유발물질 '함유' 또는 '혼입 가능'이 표기된 상품을 제외합니다. 전사된 라벨 텍스트 기준이며 미표기가 무함유를 의미하지 않으므로 반드시 실물 포장을 확인하세요.",
+    "excludeAllergensHint": "선택한 알레르기 유발물질이 표시된 상품을 제외하며, 알레르기 표시를 사진으로 확인할 수 없는 사진 미첨부 참고 기록도 자동 제외합니다. 반드시 실물 포장을 확인하세요.",
     "mustIncludeLabel": "포함할 원재료 / INS",
     "mustIncludePlaceholder": "원재료 또는 INS (예: 밀가루, 300) + Enter…",
     "mustExcludeLabel": "제외할 원재료 / INS",
@@ -94,7 +94,8 @@
     "mixedEvidenceShort": "복합 근거 형태",
     "mixedEvidenceTitle": "최다 사진 제출: {high} · 기타 활성 변형: {low}",
     "activeEditionsCount": "활성 {count}개",
-    "nutritionExemptShort": "영양표시 면제"
+    "nutritionExemptShort": "영양표시 면제",
+    "noPhotoShort": "사진 없음·참고"
   },
   "stats": {
     "ariaLabel": "데이터베이스 통계",
@@ -209,7 +210,9 @@
     "nutritionExemptTitle": "영양성분 표시 법적 면제",
     "nutritionExemptDesc": "이 포장식품은 해당 관할 법규상 영양성분 의무 표시 면제 대상이며 포장에 영양성분표가 인쇄되어 있지 않습니다. OPF는 임의로 0 값을 채우지 않고 공란 상태를 보존합니다.",
     "nutritionExemptBasisLabel": "법적 근거",
-    "allVariantsExemptNotice": "모든 활성 변형이 영양성분 표시 법적 면제 대상입니다. 특성 지표·원산지·제조원·포장 코드로 변형을 선택하세요."
+    "allVariantsExemptNotice": "모든 활성 변형이 영양성분 표시 법적 면제 대상입니다. 특성 지표·원산지·제조원·포장 코드로 변형을 선택하세요.",
+    "noPhotoCautionBanner": "⚠ 실물 라벨 사진 없음: 공개 상품 정보 또는 텍스트 제보 기반 참고 기록으로 현재 유통 배치와 다를 수 있습니다. 반드시 실물 포장을 확인하세요.",
+    "noPhotoAllergenWarning": "⚠ 실물 라벨 사진이 없어 알레르기 유발물질 및 혼입 가능성 표시가 누락되었을 수 있습니다. 알레르기가 있는 분은 반드시 실물 포장을 확인하세요."
   },
   "seals": {
     "corroborated": {
@@ -226,7 +229,7 @@
     },
     "community_reported": {
       "label": "텍스트 제보만 (사진 없음)",
-      "desc": "라벨 사진 없이 텍스트 및 구조화 필드만 기록됨"
+      "desc": "공개 상품 정보 또는 텍스트 제보로 작성된 기록이며 실물 라벨 사진이 아직 없습니다(배합 및 알레르기 정보가 누락되거나 이전 버전일 수 있음)"
     }
   },
   "resolutions": {

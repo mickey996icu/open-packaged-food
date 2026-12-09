@@ -1,6 +1,6 @@
 # OpenPackagedFood Specification (v0.3)
 
-> **Status**: Draft M0 | **Schema Version**: `0.3` | **CI Tooling Pin**: `v0.3.7` | **License**: Code AGPL-3.0-or-later (Apache-2.0 inbound), Spec & Schemas Apache-2.0, Data ODbL-1.0, Label Media CC-BY-SA-4.0 | **Limitations**: [`docs/DATA-LIMITATIONS.md`](../docs/DATA-LIMITATIONS.md)
+> **Status**: Draft M0 | **Schema Version**: `0.3` | **CI Tooling Pin**: `v0.3.8` | **License**: Code AGPL-3.0-or-later (Apache-2.0 inbound), Spec & Schemas Apache-2.0, Data ODbL-1.0, Label Media CC-BY-SA-4.0 | **Limitations**: [`docs/DATA-LIMITATIONS.md`](../docs/DATA-LIMITATIONS.md)
 
 ## 1. Scope & Core Principles
 
@@ -488,9 +488,9 @@ To prevent old pantry stock photographed years later from refreshing a retired e
 1. `retracted`: `E.lifecycle.state == "retracted"`.
 2. `discontinued`: `E.lifecycle.state == "discontinued"`.
 3. `superseded`: $\exists E' \text{ (non-retracted)}$ in the same product with $E.\text{edition\_id} \in E'.\text{supersedes}$ (`opf build` emits `superseded_by: [E'.edition_id, ...]`).
-4. `stale`: Among remaining candidates on the same `track`, let $E_{\text{head}}$ maximize $(t_{\text{active}}, \text{regulatory\_standard\_year}, \text{packaging\_code})$ and let:
+4. `stale`: Among remaining candidates on the same `track`, if at least one candidate has substantiated evidence (`corroborated`, `verified`, or `official_registry_imported`), $E_{\text{head}}$ is chosen among those substantiated candidates and any photo-less `community_reported` candidate lacking `vintage_month` (`t_active_basis != "vintage_month"`) automatically yields as `stale` (preventing legacy photo-less cold-start entries from creating false `divergent` collisions once physical label photos arrive). Otherwise $E_{\text{head}}$ maximizes $(t_{\text{active}}, \text{regulatory\_standard\_year}, \text{packaging\_code})$ across all candidates on the track, and with:
    $$N(E) = \operatorname{clamp}\big(\text{months}(E.\text{attributes.shelf\_life}),\ 3,\ 18\big) \quad (\text{default } 12 \text{ if } \text{shelf\_life} \text{ is absent})$$
-   If $\text{months\_between}\big(t_{\text{active}}(E),\ t_{\text{active}}(E_{\text{head}})\big) \ge N(E)$, then $E$ is derived as `stale`.
+   if $\text{months\_between}\big(t_{\text{active}}(E),\ t_{\text{active}}(E_{\text{head}})\big) \ge N(E)$, then $E$ is derived as `stale`.
 5. `active`: All remaining editions on every track.
 
 ---
@@ -500,7 +500,7 @@ To prevent old pantry stock photographed years later from refreshing a retired e
 Let $A$ be the set of editions with derived status `active` across all tracks of a product:
 
 1. **Per-Edition vs. Summary Evidence Level (`evidence_summary`)**:
-   - Top-level Compact API emits `evidence_summary: { "highest_active": ..., "lowest_active": ..., "by_edition": { ... } }` so a newly submitted `community_reported` variant never demotes a multi-photo `corroborated` product in catalog listings while keeping text-only and single-photo variants visible.
+   - Top-level Compact API emits `evidence_summary: { "highest_active": ..., "lowest_active": ..., "by_edition": { ... } }` so a newly submitted `community_reported` variant never demotes a multi-photo `corroborated` product in catalog listings while keeping text-only and single-photo variants visible. When active editions exist and `highest_active == "community_reported"` (no active edition has a label photo or official registry import), top-level Compact API additionally emits `"unverified": true`.
 2. **Top-Level `resolution` Modes**:
    - `"single"` ($|A| = 1$): One active edition. Top-level `normalized`, `ingredients_text`, `net_content`, `regulatory_profile`, `origin_summary`, and `parties_summary` are populated directly.
    - `"uniform"` ($|A| \ge 2$, $|\{E.\text{core\_fingerprint} \mid E \in A\}| = 1$): Multiple active tracks share the **identical `core`**. Top-level `normalized`, `ingredients_text`, and `net_content` are populated normally, while `origins_summary` and `parties_summary` report the deduplicated union across active tracks.
