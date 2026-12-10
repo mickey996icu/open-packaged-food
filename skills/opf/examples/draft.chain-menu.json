@@ -1,0 +1,86 @@
+{
+  "id": "opf:demo-burger/classic-grilled-chicken-burger/regular",
+  "track": "CN/default",
+  "core": {
+    "regulatory_profile": "CN/NHC-MENU",
+    "net_content": [],
+    "nutrition_declared": {
+      "basis": {
+        "value": "1",
+        "unit": "serving"
+      },
+      "rows": [
+        {
+          "nutrient": "energy",
+          "value": "405",
+          "unit": "kcal"
+        },
+        {
+          "nutrient": "protein",
+          "value": "23.5",
+          "unit": "g"
+        },
+        {
+          "nutrient": "fat_total",
+          "value": "15.0",
+          "unit": "g"
+        },
+        {
+          "nutrient": "carbs_available",
+          "value": "44.0",
+          "unit": "g"
+        },
+        {
+          "nutrient": "sodium",
+          "value": "890",
+          "unit": "mg"
+        }
+      ]
+    },
+    "allergens_declared": {
+      "contains": [
+        "eggs",
+        "gluten_cereals",
+        "soybeans"
+      ],
+      "may_contain": [
+        "milk",
+        "sesame"
+      ]
+    }
+  },
+  "attributes": {
+    "product_name": [
+      {
+        "lang": "zh-Hans",
+        "text": "经典板烧鸡腿堡"
+      },
+      {
+        "lang": "en",
+        "text": "Classic Grilled Chicken Burger"
+      }
+    ],
+    "brand": "示例汉堡",
+    "declared_category": "现制汉堡",
+    "serving_size_label": "1份（常规标准配比）",
+    "ingredients_text": [],
+    "allergens_raw_text": "含有：小麦、大豆、蛋类；后厨共线制作可能含有微量乳制品、芝麻。",
+    "translations": [
+      {
+        "lang": "en",
+        "field": "brand",
+        "text": "Demo Burger",
+        "source": "contributor_translated",
+        "contributor": "github:example-maintainer"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "type": "community_report",
+      "provenance": "maintainer",
+      "contributor": "github:example-maintainer",
+      "reported_at": "2026-10-01"
+    }
+  ]
+}

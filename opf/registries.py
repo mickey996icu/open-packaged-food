@@ -55,6 +55,14 @@ def load_all_profiles() -> dict[str, dict[str, Any]]:
     return merged
 
 
+MENU_PROFILE_SUFFIX = "-MENU"
+
+
+def is_menu_profile(profile_id: str | None) -> bool:
+    """Return True if regulatory_profile represents a standardized chain restaurant/beverage menu disclosure."""
+    return isinstance(profile_id, str) and profile_id.endswith(MENU_PROFILE_SUFFIX)
+
+
 def get_profile(profile_id: str) -> dict[str, Any]:
     profiles = load_all_profiles()
     if profile_id not in profiles:

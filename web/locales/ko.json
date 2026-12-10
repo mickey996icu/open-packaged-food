@@ -126,6 +126,7 @@
     "tabApi": "API JSON",
     "tabOverview": "변형 비교 및 선택",
     "railNormalized": "100g/100ml 기준",
+    "railServingNormalized": "1회 제공량 기준",
     "railIngredients": "원재료",
     "ingTreeToggle": "원재료 구조 상세",
     "railCompliance": "규정 및 제조 정보",
@@ -212,7 +213,8 @@
     "nutritionExemptBasisLabel": "법적 근거",
     "allVariantsExemptNotice": "모든 활성 변형이 영양성분 표시 법적 면제 대상입니다. 특성 지표·원산지·제조원·포장 코드로 변형을 선택하세요.",
     "noPhotoCautionBanner": "⚠ 실물 라벨 사진 없음: 공개 상품 정보 또는 텍스트 제보 기반 참고 기록으로 현재 유통 배치와 다를 수 있습니다. 반드시 실물 포장을 확인하세요.",
-    "noPhotoAllergenWarning": "⚠ 실물 라벨 사진이 없어 알레르기 유발물질 및 혼입 가능성 표시가 누락되었을 수 있습니다. 알레르기가 있는 분은 반드시 실물 포장을 확인하세요."
+    "noPhotoAllergenWarning": "⚠ 실물 라벨 사진이 없어 알레르기 유발물질 및 혼입 가능성 표시가 누락되었을 수 있습니다. 알레르기가 있는 분은 반드시 실물 포장을 확인하세요.",
+    "menuNoIngredientsNotice": "해당 외식 메뉴 공개 영양정보에는 전체 원재료명이 공개되어 있지 않으며, 매장 조리 특성상 제공량 편차 및 조리실 교차혼입 위험이 있습니다."
   },
   "seals": {
     "corroborated": {

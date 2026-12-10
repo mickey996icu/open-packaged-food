@@ -174,6 +174,29 @@ def _has_provenance_correction_trailer(commits: list[tuple[str, str]] | None) ->
     return False
 
 
+def find_protected_path_errors(
+    *,
+    changed_files: list[str],
+    pr_actor: str,
+    maintainer_logins: set[str],
+) -> list[str]:
+    """Block non-maintainer PRs from modifying .github/ workflows or repository configurations."""
+    actor_norm = (pr_actor or "").strip().lower()
+    if not actor_norm:
+        return []
+    allowed_maintainers = {m.strip().lower() for m in maintainer_logins if m and m.strip()}
+    if actor_norm in allowed_maintainers:
+        return []
+    errors: list[str] = []
+    for raw_path in changed_files:
+        rel_path = _norm_rel_path(raw_path)
+        if rel_path.startswith(".github/"):
+            errors.append(
+                f"{rel_path}: non-maintainer PR author {pr_actor!r} cannot modify .github/ workflow or repository configuration files."
+            )
+    return errors
+
+
 def find_provenance_policy_errors(
     *,
     repo_dir: Path,
@@ -436,6 +459,14 @@ def cmd_check_pr_meta(args: argparse.Namespace) -> int:
         require_companion_media_pr=bool(args.require_companion_media_pr),
         commits=commits,
     )
+    if changed_files is not None and pr_actor:
+        errs.extend(
+            find_protected_path_errors(
+                changed_files=changed_files,
+                pr_actor=pr_actor,
+                maintainer_logins=maintainer_logins,
+            )
+        )
     if args.repo_kind == "data" and args.repo_dir and args.base_ref and changed_files is not None and pr_actor:
         errs.extend(
             find_provenance_policy_errors(

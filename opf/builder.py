@@ -93,15 +93,17 @@ def _compute_energy_kcal_100_summary(
 def _compute_energy_kcal_num(
     compact_doc: dict[str, Any], resolution: str
 ) -> float | None:
-    """Return numeric per-100 kcal estimate strictly for catalog sorting (None when inactive/mixed)."""
+    """Return numeric per-100 kcal estimate strictly for catalog sorting (None when inactive/mixed/unitless-serving)."""
     if resolution in ("single", "uniform"):
+        if compact_doc["normalized"].get("basis") not in ("100g", "100ml"):
+            return None
         kcal = (compact_doc["normalized"].get("nutrients") or {}).get("energy_kcal")
         if not kcal:
             return None
         return round(float(Decimal(kcal["value"])), 2)
     if resolution == "divergent":
         common = compact_doc["common_summary"]
-        if common["basis"] == "mixed":
+        if common["basis"] not in ("100g", "100ml"):
             return None
         rng = common["nutrient_ranges_not_for_logging"].get("energy_kcal")
         if not rng:

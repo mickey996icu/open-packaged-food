@@ -126,6 +126,7 @@
     "tabApi": "API JSON",
     "tabOverview": "Variants & Comparison",
     "railNormalized": "Per 100g/100ml",
+    "railServingNormalized": "Per Serving",
     "railIngredients": "Ingredients",
     "ingTreeToggle": "Ingredient Breakdown",
     "railCompliance": "Compliance",
@@ -212,7 +213,8 @@
     "nutritionExemptBasisLabel": "Legal Basis",
     "allVariantsExemptNotice": "All active variants are legally exempt from mandatory nutrition panels; select a concrete variant above by special indicators, origin, manufacturer, or packaging code.",
     "noPhotoCautionBanner": "⚠ No physical label photo: compiled from public product info or text reports without photo verification; formulation may lag behind current batches. Always rely on the physical package.",
-    "noPhotoAllergenWarning": "⚠ No physical label photo — printed allergen and shared-line statements may be missing. Do not rely on this entry for food allergies; check the physical package."
+    "noPhotoAllergenWarning": "⚠ No physical label photo — printed allergen and shared-line statements may be missing. Do not rely on this entry for food allergies; check the physical package.",
+    "menuNoIngredientsNotice": "Full ingredient breakdown is not disclosed in this public menu nutrition notice; freshly prepared items vary by store portioning and shared-kitchen cross-contact."
   },
   "seals": {
     "corroborated": {

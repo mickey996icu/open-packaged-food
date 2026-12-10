@@ -25,7 +25,7 @@ from opf.patches import (
     invert_patch,
     parse_json_pointer,
 )
-from opf.registries import load_all_profiles
+from opf.registries import is_menu_profile, load_all_profiles
 
 DECIMAL_RE = re.compile(r"^(0|[1-9][0-9]*)(\.[0-9]*[1-9])?$")
 DATE_MONTH_RE = re.compile(r"^[0-9]{4}-[0-9]{2}(-[0-9]{2})?$")
@@ -365,21 +365,24 @@ def validate_edition_doc(doc: dict[str, Any]) -> list[str]:
                     can_normalize = False
                 elif b_unit == "serving":
                     serv = core.get("serving_size")
-                    s_unit_ok = (
-                        isinstance(serv, dict)
-                        and str(serv.get("unit") or "").strip().lower() in ALLOWED_MASS_VOL_UNITS
-                    )
-                    s_val_ok = False
-                    if s_unit_ok and isinstance(serv, dict) and serv.get("value") is not None:
-                        try:
-                            s_val_ok = Decimal(str(serv["value"])) > Decimal("0")
-                        except Exception:
-                            s_val_ok = False
-                    if not (s_unit_ok and s_val_ok):
-                        errors.append(
-                            "$.core.nutrition_declared.basis: unit 'serving' requires core.serving_size with a positive g/ml/kg/l quantity"
+                    if serv is None and is_menu_profile(profile_id):
+                        pass
+                    else:
+                        s_unit_ok = (
+                            isinstance(serv, dict)
+                            and str(serv.get("unit") or "").strip().lower() in ALLOWED_MASS_VOL_UNITS
                         )
-                        can_normalize = False
+                        s_val_ok = False
+                        if s_unit_ok and isinstance(serv, dict) and serv.get("value") is not None:
+                            try:
+                                s_val_ok = Decimal(str(serv["value"])) > Decimal("0")
+                            except Exception:
+                                s_val_ok = False
+                        if not (s_unit_ok and s_val_ok):
+                            errors.append(
+                                "$.core.nutrition_declared.basis: unit 'serving' requires core.serving_size with a positive g/ml/kg/l quantity"
+                            )
+                            can_normalize = False
 
             rows = decl.get("rows")
             if isinstance(rows, list):
@@ -417,6 +420,11 @@ def validate_edition_doc(doc: dict[str, Any]) -> list[str]:
 
         trees = core.get("ingredients_tree") or []
         ing_texts = (attributes.get("ingredients_text") or []) if isinstance(attributes, dict) else []
+        if not is_menu_profile(profile_id):
+            if not trees:
+                errors.append("$.core.ingredients_tree: non-menu profiles require at least 1 ingredient tree entry")
+            if not ing_texts:
+                errors.append("$.attributes.ingredients_text: non-menu profiles require at least 1 raw ingredients_text entry")
         tree_by_lang: dict[str, Any] = {}
         text_by_lang: dict[str, Any] = {}
 

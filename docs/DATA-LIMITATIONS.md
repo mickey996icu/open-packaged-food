@@ -31,7 +31,10 @@ This document describes what the OpenPackagedFood (`opf-data`) public dataset **
 4. **Regulatory Rounding Bounds (`<`) and Divergent Variants**:
    - Nutrient entries flagged `basis: "regulatory_upper_bound"` represent regulatory zero-rounding thresholds (`< X`), not mathematical zero.
    - Under `"resolution": "divergent"`, summary nutrient ranges only summarize cross-variant spread and do not describe any single physical package in hand.
-5. **Community and OCR Errors Can Occur**:
+5. **Standardized Chain Foodservice & Fresh Beverage Entries (`CN/NHC-MENU`, `US/FDA-MENU`, `INTL/CHAIN-MENU`)**:
+   - OPF only admits standardized chain menu items when the brand officially publishes quantitative nutrition data (non-standardized restaurant dishes and third-party recipe estimates are excluded).
+   - Store-prepared items exhibit **portioning variance (sauce pumps, ice levels, manual assembly) and shared-kitchen cross-contact risks** not reflected in baseline official tables; entries without published serving weight/volume use `normalized.basis: "1serving"` (excluded from per-100g threshold filters) and `ingredients_text: []` when full ingredients are undisclosed.
+6. **Community and OCR Errors Can Occur**:
    - Although schema, lossless ingredient round-trip, and arithmetic checks apply at submission time, manual transcription mistakes and vision/OCR errors can still occur.
 
 ---

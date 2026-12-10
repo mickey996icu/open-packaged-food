@@ -41,6 +41,7 @@ from opf.patches import (
     extract_patchable_surface,
     invert_patch,
 )
+from opf.registries import is_menu_profile
 from opf.validator import AGREEMENT_REQUIRED_PROVENANCES, VALID_PROVENANCES
 
 
@@ -98,6 +99,8 @@ def _prepare_candidate_from_draft(
         core_copy["net_content"] = []
     attrs_copy = copy.deepcopy(attrs)
     profile_id = core_copy.get("regulatory_profile")
+    if is_menu_profile(str(profile_id or "")) and "ingredients_text" not in attrs_copy:
+        attrs_copy["ingredients_text"] = []
     if not core_copy.get("ingredients_tree"):
         if not isinstance(profile_id, str):
             return {}, ["core.regulatory_profile must be a valid string"]
@@ -261,8 +264,26 @@ def execute_submit(args: argparse.Namespace) -> tuple[int, dict[str, Any]]:
         track = cli_track or draft.get("track") or records[supersede_targets[0]]["track"]
     else:
         prof = str((draft.get("core") or {}).get("regulatory_profile") or "")
-        default_track = f"{prof.split('/', 1)[0]}/default" if "/" in prof else ""
+        prof_prefix = prof.split("/", 1)[0] if "/" in prof else ""
+        origin_country = (
+            str(((draft.get("attributes") or {}).get("origin") or {}).get("country") or "")
+            .strip()
+            .upper()
+        )
+        if len(prof_prefix) == 2 and prof_prefix.isalpha():
+            default_track = f"{prof_prefix.upper()}/default"
+        elif len(origin_country) == 2 and origin_country.isalpha():
+            default_track = f"{origin_country}/default"
+        else:
+            default_track = ""
         track = cli_track or draft.get("track") or default_track
+        if not track and prof_prefix:
+            print(
+                f"Track error: regulatory_profile {prof!r} requires an explicit 2-letter market track "
+                "(e.g. --track HK/default or attributes.origin.country).",
+                file=sys.stderr,
+            )
+            return 1, {}
 
     track_errs = validate_track_key(track, allow_default=True)
     if track_errs:

@@ -126,6 +126,7 @@
     "tabApi": "API JSON",
     "tabOverview": "バリエーション比較",
     "railNormalized": "100g/100ml 当たり栄養成分",
+    "railServingNormalized": "1 食当たり栄養成分",
     "railIngredients": "原材料名・アレルゲン",
     "ingTreeToggle": "原材料構造の内訳",
     "railCompliance": "表示基準・製造者情報",
@@ -212,7 +213,8 @@
     "nutritionExemptBasisLabel": "根拠法令・規定",
     "allVariantsExemptNotice": "有効な全バリアントが栄養成分表示の省略対象です。上の特徴指標・原産地・製造所・包材記号から該当バリアントを選択してください。",
     "noPhotoCautionBanner": "⚠ 実物ラベル写真なし：公開商品情報またはテキスト報告に基づく参考記録であり、現行ロットと異なる場合があります。必ず手元のパッケージ現物をご確認ください。",
-    "noPhotoAllergenWarning": "⚠ 実物ラベル写真がないため、アレルゲン表示やコンタミネーション注意喚起が欠落している可能性があります。アレルギーをお持ちの方は必ず現物表示をご確認ください。"
+    "noPhotoAllergenWarning": "⚠ 実物ラベル写真がないため、アレルゲン表示やコンタミネーション注意喚起が欠落している可能性があります。アレルギーをお持ちの方は必ず現物表示をご確認ください。",
+    "menuNoIngredientsNotice": "この公開メニュー栄養情報には全原材料リストが含まれていません。店舗調理品は盛り付け差や厨房内のコンタミネーションが生じる場合があります。"
   },
   "seals": {
     "corroborated": {

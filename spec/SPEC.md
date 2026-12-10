@@ -1,6 +1,6 @@
 # OpenPackagedFood Specification (v0.3)
 
-> **Status**: Draft M0 | **Schema Version**: `0.3` | **CI Tooling Pin**: `v0.3.8` | **License**: Code AGPL-3.0-or-later (Apache-2.0 inbound), Spec & Schemas Apache-2.0, Data ODbL-1.0, Label Media CC-BY-SA-4.0 | **Limitations**: [`docs/DATA-LIMITATIONS.md`](../docs/DATA-LIMITATIONS.md)
+> **Status**: Draft M0 | **Schema Version**: `0.3` | **CI Tooling Pin**: `v0.3.9` | **License**: Code AGPL-3.0-or-later (Apache-2.0 inbound), Spec & Schemas Apache-2.0, Data ODbL-1.0, Label Media CC-BY-SA-4.0 | **Limitations**: [`docs/DATA-LIMITATIONS.md`](../docs/DATA-LIMITATIONS.md)
 
 ## 1. Scope & Core Principles
 
@@ -11,8 +11,8 @@
    - **Spatiotemporal Lifecycle (`Track` + `supersedes` + Build-Time Status)**: Multi-origin / multi-market coexistence across parallel tracks combined with deterministic build-time status derivation (`active`, `stale`, `superseded`, `discontinued`, `retracted`) so historical editions retire naturally without manual status churn.
 3. **Dual-Layer Nutrition Representation & Statutory Exemption**:
    - `core.nutrition_declared`: Faithful structured transcription of printed nutrition values in the package's declared basis (e.g., per serving `28g` or per `100g`) and units (`kJ` or `kcal`, `sodium` or `salt`), or `null` paired with `core.nutrition_exemption` when the pre-packaged food is legally exempt from mandatory nutrition labeling and prints no nutrition table (never fabricating all-zero rows).
-   - `normalized`: Deterministically compiled `100g` or `100ml` standard profile computed by `opf normalize` using exact decimal arithmetic and jurisdiction-specific `regulatory_profile` rules (`normalized.nutrients` is `{}` when `nutrition_declared` is `null`).
-4. **Verifiable Lossless Ingredient AST**: Every edition pairs canonical span-free `core.ingredients_tree` nodes with verbatim `attributes.ingredients_text`, enforced by a deterministic monotonic round-trip check in CI so punctuation/full-width errata in raw text never alter `core` while hallucinated or dropped ingredients fail validation.
+   - `normalized`: Deterministically compiled `100g`, `100ml`, or (strictly for unitless standardized chain menu profiles `*-MENU`) `1serving` standard profile computed by `opf normalize` using exact decimal arithmetic and jurisdiction-specific `regulatory_profile` rules (`normalized.nutrients` is `{}` when `nutrition_declared` is `null`).
+4. **Verifiable Lossless Ingredient AST**: Every packaged-food edition pairs non-empty canonical span-free `core.ingredients_tree` nodes with verbatim `attributes.ingredients_text`, enforced by a deterministic monotonic round-trip check in CI so punctuation/full-width errata in raw text never alter `core` while hallucinated or dropped ingredients fail validation. Standardized chain menu disclosures (`CN/NHC-MENU`, `US/FDA-MENU`, `INTL/CHAIN-MENU`) whose official public tables omit full ingredient lists may persist `core.ingredients_tree: []` and `attributes.ingredients_text: []`.
 
 ---
 
@@ -29,7 +29,7 @@ Each product record has a globally unique canonical `id`:
   - **Restricted In-Store Prefixes**: Barcodes whose underlying GTIN-13 starts with `020`–`029` or `200`–`299` (GS1 variable-measure / retailer internal codes) MUST NOT be registered as global `gtin:` records; they must use the `opf:` namespace.
 
 ### 2.2 Second-Class Identifier: `opf:<brand-slug>/<product-slug>/<spec-slug>`
-- Used for retailer private-label, fresh pre-packaged, or regional industrial foods that lack a globally unique GS1 GTIN (or use in-store variable-weight barcodes).
+- Used for retailer private-label, fresh pre-packaged, regional industrial foods lacking a globally unique GS1 GTIN (or using in-store variable-weight barcodes), and standardized chain foodservice / freshly prepared beverage items backed by official brand nutrition disclosures (`opf:<brand-slug>/<item-slug>/<spec-slug>`, e.g., `regular`, `medium`, `470ml`).
 - **Slug Rules**:
   - Each segment must match `^[a-z0-9]+(-[a-z0-9]+)*$`.
   - `<spec-slug>` encodes the canonical net content or pack specification (e.g., `80g`, `500g-6pcs`, `750ml`).
@@ -81,7 +81,7 @@ All `core.nutrition_declared.rows` and `normalized.nutrients` use canonical nutr
    - `"~"` (approximate)
    - `"trace"` (trace amount declared on label)
 3. **Per-Serving Basis Scaling & Regulatory Zero-Rounding Propagation**:
-   - `core.nutrition_declared.basis.unit` MUST be one of `g`, `ml`, `kg`, `l`, or `serving`. When `basis.unit` is `"serving"` (e.g. `{"value": "1", "unit": "serving"}`), `core.serving_size` MUST be present with a positive mass/volume quantity in `g`, `ml`, `kg`, or `l`; `opf normalize` scales rows by $100 / (\text{basis} \times \text{serving\_size\_base})$ and derives `normalized.basis` (`"100g"` vs. `"100ml"`) from `serving_size.unit`.
+   - `core.nutrition_declared.basis.unit` MUST be one of `g`, `ml`, `kg`, `l`, or `serving`. For pre-packaged food profiles, when `basis.unit` is `"serving"` (e.g. `{"value": "1", "unit": "serving"}`), `core.serving_size` MUST be present with a positive mass/volume quantity in `g`, `ml`, `kg`, or `l`; `opf normalize` scales rows by $100 / (\text{basis} \times \text{serving\_size\_base})$ and derives `normalized.basis` (`"100g"` vs. `"100ml"`) from `serving_size.unit`. For standardized chain menu profiles (`*-MENU`), if the brand publishes per-serving figures without serving weight/volume, `core.serving_size` may be omitted and `opf normalize` compiles `normalized.basis = "1serving"` (excluded from per-100g catalog filter indices `nutrients_100`).
    - Under `US/FDA-NLEA` (`zero_thresholds_per_serving`), a declared `0` for `energy` (< 5 kcal/serving) or `fat_trans` (< 0.5 g/serving) is a legal rounding artifact when per-serving weight is small.
    - Under `CN/GB28050-2011`, `CN/GB28050-2025`, `HK/CFS-132W`, `SG/SFA-FR`, `MY/MOH-R18B`, `KR/MFDS-2024`, `BR/ANVISA-429`, `AU/FSANZ-1.2.8`, `EU/1169-2011`, and `JP/CAA-2015` (`zero_thresholds_per_100`), a declared `0` on the label represents any value $\le$ the statutory "0" threshold (e.g., $\le 17\text{ kJ}$, $\le 0.5\text{ g}$ protein/fat/carbs, $\le 5\text{ mg}$ sodium in CN; $\le 5\text{ kcal}$ / $\le 0.3\text{ g}$ trans fat in HK; $\le 0.2\text{ g}$ trans fat in KR; $\le 4\text{ kcal}$ / $\le 0.1\text{ g}$ trans fat in BR; $\le 0.01\text{ g}$ salt in EU).
    - `core.nutrition_declared` preserves the verbatim printed `"0"`, while `opf normalize` outputs `qualifier: "<"` and `basis: "regulatory_upper_bound"` in `normalized.nutrients` and records `REGULATORY_ZERO_ROUNDING_ARTIFACT` in `quality_flags`.

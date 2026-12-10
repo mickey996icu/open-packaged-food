@@ -126,6 +126,7 @@
     "tabApi": "API JSON",
     "tabOverview": "多变体消歧总览",
     "railNormalized": "百克标准值",
+    "railServingNormalized": "单份标准值",
     "railIngredients": "配料与致敏原",
     "ingTreeToggle": "配料结构拆解",
     "railCompliance": "法规与生产商",
@@ -212,7 +213,8 @@
     "nutritionExemptBasisLabel": "豁免法规依据",
     "allVariantsExemptNotice": "当前所有活跃变体均依法豁免营养成分表，请依据上方特征指标、产地、生产商或包材信息选择具体变体。",
     "noPhotoCautionBanner": "⚠ 暂无实物标签照片：本记录基于公开商品信息或文字提报整理，未经实物照片核对，配方可能滞后于当前在售批次；一切以手头实物包装为准。",
-    "noPhotoAllergenWarning": "⚠ 无实物标签照片，包装致敏原声明及产线共线提示可能缺失，过敏人群请勿以此为准，务必核对实物包装。"
+    "noPhotoAllergenWarning": "⚠ 无实物标签照片，包装致敏原声明及产线共线提示可能缺失，过敏人群请勿以此为准，务必核对实物包装。",
+    "menuNoIngredientsNotice": "品牌公开营养公示未披露完整配料表；现制餐饮门店出品存在分量浮动及后厨共线交叉接触风险。"
   },
   "seals": {
     "corroborated": {

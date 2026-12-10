@@ -77,6 +77,13 @@ Automated CI (`validate`, `validate-media`, `check-media-refs`, `check-pr-meta`)
 - **Exemptions** (see [`draft.exempt-water.json`](../skills/opf/examples/draft.exempt-water.json)): Set `"nutrition_declared": null` + `"nutrition_exemption": {"category": "...", "legal_basis": "..."}` when no panel is printed; put quantitative indicators (mineral ions, dimensionless `pH`, polyphenols) in **`core.special_indicators`** and grade in **`attributes.quality_grade`**.
 - **`parties[].license`**: Strictly for food-safety/manufacturing/import regulatory permits (`SC` + 14 digits, GACC `C...`, MFDS report numbers). Keep corporate/tax registration numbers (Malaysia SSM `1415058-W`, Singapore UEN, Brazil CNPJ) inside `parties[].name` and leave `license` omitted.
 
+### 3.5 Standardized Chain Restaurant & Fresh Beverage Official Menu Disclosures (`*-MENU`)
+
+- **Admission Gate**: Strictly limited to standardized chain foodservice / fresh-beverage items where **the brand officially publishes quantitative nutrition data** (see [`draft.chain-menu.json`](../skills/opf/examples/draft.chain-menu.json)). **Never** admit restaurant dishes without official nutrition tables or third-party recipe estimates.
+- **ID, Baseline Spec & Profile**: Use `opf:<brand>/<item>/<spec>` targeting the brand's official baseline spec (e.g. `regular`, `medium`) rather than topping permutations. Select `"CN/NHC-MENU"`, `"US/FDA-MENU"`, or `"INTL/CHAIN-MENU"` (pair `INTL/CHAIN-MENU` with an explicit 2-letter market `track`, e.g. `"HK/default"`, `"SG/default"`).
+- **Unitless Serving vs. Known Volume/Weight**: When official tables omit serving weight/volume, set `"net_content": []`, omit `core.serving_size`, and use `"basis": {"value": "1", "unit": "serving"}` (compiles `normalized.basis: "1serving"`, excluded from per-100g filters); when cup volume/weight is published (e.g. `470ml`), set `core.serving_size` to compile both `100ml` and `per_unit`.
+- **Ingredients, Allergens & Provenance**: Set `"ingredients_text": []` when full ingredients are undisclosed; transcribe any official allergen notice into `core.allergens_declared` + `attributes.allergens_raw_text`; omit marketing `claims_text`; tag `provenance: "maintainer"` (never `"brand_owner"` without a signed `agreement_ref`).
+
 ---
 
 ## 4. Validation & Audit Diagnostic Quick Reference

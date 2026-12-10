@@ -24,7 +24,7 @@ from opf.normalize import (
     format_canonical_decimal,
     nutrient_row_sort_key,
 )
-from opf.registries import get_profile
+from opf.registries import get_profile, is_menu_profile
 
 _ZERO_CAL_POLYOL_RE = re.compile(r"赤藓糖醇|阿洛酮糖|erythritol|allulose", re.IGNORECASE)
 _LOW_CAL_POLYOL_FIBER_RE = re.compile(
@@ -86,6 +86,7 @@ def _check_macro_energy_balance(
     energy_rows: list[dict[str, Any]],
     g_rows: dict[str, tuple[dict[str, Any], Decimal] | None],
     factor: Decimal,
+    basis_label: str = "100",
     raw_ing: str,
     claims_joined: str,
     emit_fn: Callable[[str, str, str], None],
@@ -158,27 +159,27 @@ def _check_macro_energy_balance(
         emit_fn(
             "ERROR",
             "SEVERE_MACRO_ENERGY_MISMATCH",
-            f"标示能量 ({exact_kj_100.quantize(Decimal('0.1'))} kJ/100) 远低于宏量营养素理论最低产能 ({min_est_kj.quantize(Decimal('0.1'))} kJ/100)，疑似误将 kcal 填为 kJ 或抄错行/小数点",
+            f"标示能量 ({exact_kj_100.quantize(Decimal('0.1'))} kJ/{basis_label}) 远低于宏量营养素理论最低产能 ({min_est_kj.quantize(Decimal('0.1'))} kJ/{basis_label})，疑似误将 kcal 填为 kJ 或抄错行/小数点",
         )
         return
     if not has_alcohol and max_est_kj >= Decimal("15") and exact_kj_100 > max_est_kj * Decimal("2.2") + Decimal("80") and (exact_kj_100 - max_est_kj) > Decimal("200"):
         emit_fn(
             "ERROR",
             "SEVERE_MACRO_ENERGY_MISMATCH",
-            f"标示能量 ({exact_kj_100.quantize(Decimal('0.1'))} kJ/100) 远高于宏量营养素理论产能上限 ({max_est_kj.quantize(Decimal('0.1'))} kJ/100)，疑似基准错位或漏抄宏量",
+            f"标示能量 ({exact_kj_100.quantize(Decimal('0.1'))} kJ/{basis_label}) 远高于宏量营养素理论产能上限 ({max_est_kj.quantize(Decimal('0.1'))} kJ/{basis_label})，疑似基准错位或漏抄宏量",
         )
         return
     if min_est_kj >= Decimal("80") and exact_kj_100 < min_est_kj * Decimal("0.65") - Decimal("25") and (min_est_kj - exact_kj_100) > Decimal("60"):
         emit_fn(
             "WARN",
             "MACRO_ENERGY_IMBALANCE",
-            f"标示能量 ({exact_kj_100.quantize(Decimal('0.1'))} kJ/100) 显著低于宏量估算下界 ({min_est_kj.quantize(Decimal('0.1'))} kJ/100)，请核对是否漏录糖醇/纤维或抄错数值",
+            f"标示能量 ({exact_kj_100.quantize(Decimal('0.1'))} kJ/{basis_label}) 显著低于宏量估算下界 ({min_est_kj.quantize(Decimal('0.1'))} kJ/{basis_label})，请核对是否漏录糖醇/纤维或抄错数值",
         )
     elif not has_alcohol and exact_kj_100 > max_est_kj * Decimal("1.45") + Decimal("40") and (exact_kj_100 - max_est_kj) > Decimal("80"):
         emit_fn(
             "WARN",
             "MACRO_ENERGY_IMBALANCE",
-            f"标示能量 ({exact_kj_100.quantize(Decimal('0.1'))} kJ/100) 显著高于宏量估算上界 ({max_est_kj.quantize(Decimal('0.1'))} kJ/100)，请核对营养表数值是否准确",
+            f"标示能量 ({exact_kj_100.quantize(Decimal('0.1'))} kJ/{basis_label}) 显著高于宏量估算上界 ({max_est_kj.quantize(Decimal('0.1'))} kJ/{basis_label})，请核对营养表数值是否准确",
         )
 
 
@@ -205,7 +206,7 @@ def check_nutrition_panel(
     if not nc_list and nc_label:
         emit_fn("ERROR", "NET_CONTENT_LABEL_WITHOUT_QUANTITY",
                 f"core.net_content 为空但填写了 attributes.net_content_label={nc_label!r}；无净含量原图证据时两者均须留空")
-    if not nc_list and pid.startswith("opf:"):
+    if not nc_list and pid.startswith("opf:") and not is_menu_profile(str(core.get("regulatory_profile") or "")):
         spec_seg = pid.split("/")[-1] if "/" in pid else ""
         if re.search(r"[0-9]", spec_seg):
             emit_fn("WARN", "OPF_SPEC_WITHOUT_NET_CONTENT",
@@ -260,7 +261,7 @@ def check_nutrition_panel(
 
     mandatory = (
         ["energy", "fat_total", "sodium", "carbs_total", "protein"]
-        if profile_id.startswith("US/")
+        if profile_id == "US/FDA-NLEA"
         else list(profile_doc.get("mandatory_nutrients", []))
     )
 
@@ -296,6 +297,12 @@ def check_nutrition_panel(
     decl_basis = (core.get("nutrition_declared") or {}).get("basis") or {}
     b_val = parse_dec(decl_basis.get("value"))
     b_unit = str(decl_basis.get("unit") or "").strip().lower()
+    panel_scale = (
+        factor
+        if factor is not None
+        else ((Decimal("1") / b_val) if (is_menu_profile(profile_id) and b_unit == "serving" and b_val and b_val > 0) else None)
+    )
+    scale_label = "100" if factor is not None else "1serving"
     z_serv = profile_doc.get("zero_thresholds_per_serving") or {}
     z_100 = profile_doc.get("zero_thresholds_per_100") or {}
 
@@ -358,22 +365,23 @@ def check_nutrition_panel(
         )
 
     energy_rows = by_nid.get("energy", [])
-    if energy_rows and factor is not None:
+    if energy_rows and panel_scale is not None:
         all_zero = all((parse_dec(r.get("value")) == Decimal("0")) and _is_upper_bounded_or_exact(r) for r in energy_rows)
         if all_zero:
             pr_val = g_rows["protein"][1] if (g_rows["protein"] and _is_lower_bounded_or_exact(g_rows["protein"][0])) else Decimal("0")
             ft_val = fat_tot[1] if (fat_tot and _is_lower_bounded_or_exact(fat_tot[0])) else Decimal("0")
             carb_item = g_rows["carbs_available"] or g_rows["carbs_total"]
             cb_val = carb_item[1] if (carb_item and _is_lower_bounded_or_exact(carb_item[0])) else Decimal("0")
-            est_kj = (pr_val * Decimal("17") + ft_val * Decimal("37") + cb_val * Decimal("17")) * factor
+            est_kj = (pr_val * Decimal("17") + ft_val * Decimal("37") + cb_val * Decimal("17")) * panel_scale
             if est_kj > Decimal("25"):
                 emit_fn("ERROR", "ZERO_ENERGY_WITH_MACROS",
-                        f"标注能量为 0，但实报产能宏量折算每 100g/ml 约 {est_kj.quantize(Decimal('0.1'))} kJ")
+                        f"标注能量为 0，但实报产能宏量折算每 {scale_label} 约 {est_kj.quantize(Decimal('0.1'))} kJ")
         else:
             _check_macro_energy_balance(
                 energy_rows=energy_rows,
                 g_rows=g_rows,
-                factor=factor,
+                factor=panel_scale,
+                basis_label=scale_label,
                 raw_ing=raw_ing,
                 claims_joined=claims_joined,
                 emit_fn=emit_fn,

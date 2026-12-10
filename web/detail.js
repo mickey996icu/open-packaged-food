@@ -118,7 +118,8 @@
 
     const declRow = rows.find((r) => r.nutrient === key || (key.startsWith("energy_") && r.nutrient === "energy"));
     if (declRow) {
-      return `ƒ ${key} = ${declRow.value} ${declRow.unit} × (100 ÷ ${panelBasis.value}${panelBasis.unit}) = ${entry.qualifier || ""}${entry.value} ${entry.unit}/${norm.basis}`;
+      const targetNum = norm.basis === "1serving" ? "1" : "100";
+      return `ƒ ${key} = ${declRow.value} ${declRow.unit} × (${targetNum} ÷ ${panelBasis.value}${panelBasis.unit}) = ${entry.qualifier || ""}${entry.value} ${entry.unit}/${norm.basis}`;
     }
     return `ƒ ${key}: ${entry.qualifier || ""}${entry.value} ${entry.unit}`;
   }
@@ -230,22 +231,9 @@
               ${ex.category ? `<span class="exemption-cat-pill">${esc(translateExemptionCategory(ex.category))}</span>` : ""}
             </div>
             <p class="exemption-desc">${esc(t("detail.nutritionExemptDesc"))}</p>
-            ${
-              hasMeta
-                ? `<div class="exemption-meta">
-                    ${ex.legal_basis ? `<span>${esc(t("detail.nutritionExemptBasisLabel"))}: <span class="mono">${esc(ex.legal_basis)}</span></span>` : ""}
-                    ${ex.note ? `<span>${esc(ex.note)}</span>` : ""}
-                  </div>`
-                : ""
-            }
+            ${hasMeta ? `<div class="exemption-meta">${ex.legal_basis ? `<span>${esc(t("detail.nutritionExemptBasisLabel"))}: <span class="mono">${esc(ex.legal_basis)}</span></span>` : ""}${ex.note ? `<span>${esc(ex.note)}</span>` : ""}</div>` : ""}
           </div>
-          ${
-            inds.length
-              ? `<div class="indicator-block"><span class="section-label">${esc(t("detail.metaSpecialIndicators"))}</span><div class="kpi-strip">${inds
-                  .map((s) => `<div class="kpi-tile"><span class="kpi-label">${esc(s.name)}</span><div class="kpi-value">${formatSpecialIndicatorValueHtml(s)}</div></div>`)
-                  .join("")}</div></div>`
-              : ""
-          }`;
+          ${inds.length ? `<div class="indicator-block"><span class="section-label">${esc(t("detail.metaSpecialIndicators"))}</span><div class="kpi-strip">${inds.map((s) => `<div class="kpi-tile"><span class="kpi-label">${esc(s.name)}</span><div class="kpi-value">${formatSpecialIndicatorValueHtml(s)}</div></div>`).join("")}</div></div>` : ""}`;
       }
       const norm = ed.normalized;
       const nutrients = norm.nutrients || {};
@@ -603,24 +591,17 @@
         : "";
 
       const treesToRender = ed.ingredients_tree_annotated || core.ingredients_tree || [];
-      const multiLangIng = (attrs.ingredients_text || []).length > 1;
+      const rawIngList = attrs.ingredients_text || [];
+      const multiLangIng = rawIngList.length > 1;
+      const emptyIngHtml = !rawIngList.length && !attrs.allergens_raw_text
+        ? `<div class="archival-banner"><span>${esc(t("detail.menuNoIngredientsNotice"))}</span></div>`
+        : "";
       const ingredientsBody = `
-        ${(attrs.ingredients_text || [])
-          .map(
-            (tItem) =>
-              `<div class="verbatim-box"><span class="verbatim-ink">${esc(tItem.text)}</span>${multiLangIng ? ` <span class="meta-tag"><span>${esc(tItem.lang)}</span></span>` : ""}</div>`
-          )
-          .join("")}
+        ${emptyIngHtml}
+        ${rawIngList.map((tItem) => `<div class="verbatim-box"><span class="verbatim-ink">${esc(tItem.text)}</span>${multiLangIng ? ` <span class="meta-tag"><span>${esc(tItem.lang)}</span></span>` : ""}</div>`).join("")}
         ${attrs.allergens_raw_text ? `<div class="verbatim-box" style="font-size:0.98rem;color:var(--md-on-surface-variant);"><span class="verbatim-ink">${esc(attrs.allergens_raw_text)}</span></div>` : ""}
         ${renderIngredientHighlights(norm, ed.evidence_level)}
-        ${
-          treesToRender.length
-            ? `<details class="clean-fold">
-                <summary><span>${esc(t("detail.ingTreeToggle"))}</span></summary>
-                <div class="fold-body">${treesToRender.map((tItem) => renderIngredientTree(tItem.nodes)).join("")}</div>
-              </details>`
-            : ""
-        }`;
+        ${treesToRender.length ? `<details class="clean-fold"><summary><span>${esc(t("detail.ingTreeToggle"))}</span></summary><div class="fold-body">${treesToRender.map((tItem) => renderIngredientTree(tItem.nodes)).join("")}</div></details>` : ""}`;
 
       const partiesList = isUnifiedUniform && Array.isArray(compact.parties_summary) ? compact.parties_summary : attrs.parties || [];
       const originsList = isUnifiedUniform && Array.isArray(compact.origins_summary) ? compact.origins_summary : attrs.origin ? [attrs.origin] : [];
@@ -707,8 +688,9 @@
         </div>
       </details>`;
 
+      const normSectionTitle = norm.basis === "1serving" ? t("detail.railServingNormalized") : t("detail.railNormalized");
       const viewMain = `<div class="detail-sections">
-        ${renderSectionCard(t("detail.railNormalized"), renderNutritionSection(ed), `<span class="meta-tag"><span>${esc(norm.basis)}</span></span>`)}
+        ${renderSectionCard(normSectionTitle, renderNutritionSection(ed), `<span class="meta-tag"><span>${esc(norm.basis)}</span></span>`)}
         ${renderSectionCard(t("detail.railIngredients"), ingredientsBody)}
         ${renderSectionCard(t("detail.railCompliance"), complianceBody)}
         ${provenanceFold}

@@ -34,7 +34,7 @@ from opf.audit_nutrition import (
 )
 from opf.ingredients import FUNCTIONAL_CLASS_TERMS, parse_ingredients_semantic
 from opf.media import inspect_webp_bytes
-from opf.registries import lookup_additive_ins, match_allergens_in_name
+from opf.registries import is_menu_profile, lookup_additive_ins, match_allergens_in_name
 from opf.validator import public_image_sha
 
 _STATUTORY_MANDATORY_CLAIM_RE = re.compile(
@@ -94,6 +94,7 @@ def _check_parties_and_sc(
     origin_country = str((attrs.get("origin") or {}).get("country") or "").strip().upper()
     parties = [p for p in (attrs.get("parties") or []) if isinstance(p, dict)]
     is_cn_domestic = profile_id.startswith("CN/") and origin_country in ("", "CN")
+    is_menu = is_menu_profile(profile_id)
 
     for idx, party in enumerate(parties):
         role = str(party.get("role") or "")
@@ -102,7 +103,7 @@ def _check_parties_and_sc(
         addr = str(party.get("address") or "").strip()
         if not lic or FOREIGN_REG_LICENSE_RE.match(lic):
             continue
-        if lic.upper().startswith(("SC", "QS")) or (is_cn_domestic and role == "manufacturer"):
+        if lic.upper().startswith(("SC", "QS")) or (is_cn_domestic and not is_menu and role == "manufacturer"):
             if not SC_LICENSE_RE.match(lic):
                 _emit(findings, "ERROR", "INVALID_SC_FORMAT", pid, eid, path,
                       f"parties[{idx}] ({name or role}) 生产许可证格式非法 {lic!r}，须为 SC + 14 位数字")
@@ -127,7 +128,7 @@ def _check_parties_and_sc(
             _emit(findings, "INFO", "VERIFY_FOREIGN_LICENSE_SEMANTICS", pid, eid, path,
                   f"parties[{idx}] ({name or role}) 填写了境外/特殊证照号 {lic!r}；请对照原图确认其为食品生产/卫生监管许可而非公司商事注册号")
 
-    if not is_cn_domestic:
+    if not is_cn_domestic or is_menu:
         return
     manufacturers = [p for p in parties if p.get("role") == "manufacturer"]
     importers = [p for p in parties if p.get("role") == "importer"]
@@ -280,7 +281,7 @@ def _check_attributes_and_id(
                 _emit(findings, "WARN", "UNSUPPORTED_INDICATOR_MODIFIER", pid, eid, path,
                       f"core.special_indicators[{idx}].name ({ind_name!r}) 含限定修饰词 {mod!r}，未在配料/宣称/品名/产地文本中出现")
 
-    if pid.startswith("opf:"):
+    if pid.startswith("opf:") and not is_menu_profile(str(core.get("regulatory_profile") or "")):
         in_store = attrs.get("in_store_barcodes") or []
         evidence = [ev for ev in (doc.get("evidence") or []) if isinstance(ev, dict)]
         has_full_back = any(ev.get("type") == "label_photo" and ev.get("region") == "full_back_label" for ev in evidence)

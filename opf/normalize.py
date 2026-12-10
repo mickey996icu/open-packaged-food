@@ -25,7 +25,7 @@ from opf.lifecycle import (
     derive_evidence_level,
 )
 from opf.media import normalize_evidence_region
-from opf.registries import get_profile
+from opf.registries import get_profile, is_menu_profile
 
 __all__ = [
     "ALLOWED_BASIS_UNITS",
@@ -75,9 +75,12 @@ def _unit_to_base(value: Decimal, unit: str) -> tuple[Decimal, str]:
 
 
 def _resolve_declared_basis(
-    basis_obj: dict[str, Any], serving_size: Any
+    basis_obj: dict[str, Any],
+    serving_size: Any,
+    *,
+    allow_unitless_serving: bool = False,
 ) -> tuple[Decimal, str, str, bool]:
-    """Resolve nutrition_declared.basis (including 'serving' via core.serving_size) to base g/ml."""
+    """Resolve nutrition_declared.basis (including 'serving' via core.serving_size or unitless menu serving)."""
     raw_basis_val = Decimal(basis_obj["value"])
     if raw_basis_val <= Decimal("0"):
         raise ValueError(
@@ -90,6 +93,8 @@ def _resolve_declared_basis(
         return basis_val, basis_base_unit, f"{basis_obj['value']}{raw_unit}", False
     if b_unit == "serving":
         if not isinstance(serving_size, dict) or serving_size.get("value") is None:
+            if allow_unitless_serving:
+                return raw_basis_val, "serving", f"{basis_obj['value']} serving", True
             raise ValueError(
                 "core.nutrition_declared.basis.unit='serving' requires core.serving_size with a positive g/ml/kg/l quantity"
             )
@@ -464,6 +469,8 @@ def _apply_cross_derivations(
 def _compute_per_unit(
     core: dict[str, Any], norm_basis: str, norm_nutrients: dict[str, dict[str, Any]]
 ) -> dict[str, Any] | None:
+    if norm_basis not in ("100g", "100ml"):
+        return None
     unit_source = core.get("serving_size") or (
         core["net_content"][0] if core.get("net_content") else None
     )
@@ -545,11 +552,17 @@ def normalize_edition(edition: dict[str, Any]) -> dict[str, Any]:
 
         basis_obj = panel["basis"]
         basis_val, basis_base_unit, basis_desc, is_serving_basis = _resolve_declared_basis(
-            basis_obj, core.get("serving_size")
+            basis_obj,
+            core.get("serving_size"),
+            allow_unitless_serving=is_menu_profile(profile_id),
         )
 
-        norm_basis = "100ml" if basis_base_unit.lower() == "ml" else "100g"
-        scale_factor = Decimal("100") / basis_val
+        if basis_base_unit.lower() == "serving":
+            norm_basis = "1serving"
+            scale_factor = Decimal("1") / basis_val
+        else:
+            norm_basis = "100ml" if basis_base_unit.lower() == "ml" else "100g"
+            scale_factor = Decimal("100") / basis_val
         is_scaled = scale_factor != Decimal("1")
 
         if is_scaled:

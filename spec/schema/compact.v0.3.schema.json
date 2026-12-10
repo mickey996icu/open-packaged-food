@@ -83,6 +83,7 @@
       "enum": [
         "CN/GB28050-2011",
         "CN/GB28050-2025",
+        "CN/NHC-MENU",
         "HK/CFS-132W",
         "SG/SFA-FR",
         "MY/MOH-R18B",
@@ -90,8 +91,10 @@
         "BR/ANVISA-429",
         "AU/FSANZ-1.2.8",
         "US/FDA-NLEA",
+        "US/FDA-MENU",
         "EU/1169-2011",
-        "JP/CAA-2015"
+        "JP/CAA-2015",
+        "INTL/CHAIN-MENU"
       ]
     },
     "Qualifier": {
@@ -218,7 +221,8 @@
           "type": "string",
           "enum": [
             "100g",
-            "100ml"
+            "100ml",
+            "1serving"
           ]
         },
         "nutrients": {
@@ -665,6 +669,7 @@
           "enum": [
             "100g",
             "100ml",
+            "1serving",
             "mixed"
           ]
         },
@@ -896,7 +901,7 @@
         },
         "ingredients_text": {
           "type": "array",
-          "minItems": 1,
+          "minItems": 0,
           "items": {
             "$ref": "#/$defs/LocalizedText"
           }
@@ -907,7 +912,38 @@
             "$ref": "#/$defs/QualityFlag"
           }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "regulatory_profile"
+            ],
+            "properties": {
+              "regulatory_profile": {
+                "type": "string",
+                "not": {
+                  "enum": [
+                    "CN/NHC-MENU",
+                    "US/FDA-MENU",
+                    "INTL/CHAIN-MENU"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "ingredients_text": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
     },
     "CompactSingle": {
       "type": "object",
@@ -1065,7 +1101,7 @@
         },
         "ingredients_text": {
           "type": "array",
-          "minItems": 1,
+          "minItems": 0,
           "items": {
             "$ref": "#/$defs/LocalizedText"
           }
@@ -1087,7 +1123,38 @@
           "type": "string",
           "minLength": 1
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "regulatory_profile"
+            ],
+            "properties": {
+              "regulatory_profile": {
+                "type": "string",
+                "not": {
+                  "enum": [
+                    "CN/NHC-MENU",
+                    "US/FDA-MENU",
+                    "INTL/CHAIN-MENU"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "ingredients_text": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
     },
     "CompactUniform": {
       "type": "object",
@@ -1245,7 +1312,7 @@
         },
         "ingredients_text": {
           "type": "array",
-          "minItems": 1,
+          "minItems": 0,
           "items": {
             "$ref": "#/$defs/LocalizedText"
           }
@@ -1267,7 +1334,38 @@
           "type": "string",
           "minLength": 1
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "regulatory_profile"
+            ],
+            "properties": {
+              "regulatory_profile": {
+                "type": "string",
+                "not": {
+                  "enum": [
+                    "CN/NHC-MENU",
+                    "US/FDA-MENU",
+                    "INTL/CHAIN-MENU"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "ingredients_text": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
     },
     "CompactDivergent": {
       "type": "object",

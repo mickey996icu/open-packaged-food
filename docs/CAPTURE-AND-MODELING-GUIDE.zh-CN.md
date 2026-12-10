@@ -86,6 +86,13 @@
 - **法定豁免营养表**（参考模板 [`draft.exempt-water.json`](../skills/opf/examples/draft.exempt-water.json)）：包装确未印营养表时，设 `"nutrition_declared": null` 并填写 `"nutrition_exemption": {"category": "...", "legal_basis": "..."}`。定量特征指标（如天然水矿物质范围、无量纲 `pH`、茶多酚、固形物含量）统一写入 **`core.special_indicators`**，质量等级写入 **`attributes.quality_grade`**。
 - **`parties[].license` 仅填食品监管证照**：仅录入中国 `SC`（`SC` + 14 位数字）、海关总署在华注册号（如 `CSKOR...`）、韩国品目制造报告号等食品安全/卫生许可。马来西亚 SSM（`1415058-W`）、新加坡 UEN、巴西 CNPJ（`XX.XXX.XXX/XXXX-XX`）等公司商事或税务登记号，一律随原文保留在 `parties[].name` 中，将 `license` 留空。
 
+### 5. 标准化连锁现制餐品与现制茶饮官方营养公示（`*-MENU`）
+
+- **准入红线**：仅限品牌官方已公开发布定量营养数据的标准化连锁现制单品（如麦当劳、肯德基、星巴克、瑞幸、喜茶、霸王茶姬等，参考模板 [`draft.chain-menu.json`](../skills/opf/examples/draft.chain-menu.json)）；**严禁**收录无官方定量营养公示的菜肴或第三方菜谱估算值。
+- **命名、规格粒度与 Profile**：使用 `opf:<brand>/<item>/<spec>`，优先仅收录官方标准基准代表规格（如 `regular`、`medium`、`standard-ice-no-sugar`），避免小料/冰度排列组合爆炸；按法域选用 `"CN/NHC-MENU"`、`"US/FDA-MENU"` 或 `"INTL/CHAIN-MENU"`（用 `INTL/CHAIN-MENU` 时须显式指定两位国家/地区市场 `track`，如 `"HK/default"`、`"SG/default"`）。
+- **无克重单份 vs. 有杯量单品**：官方未公布克重/容量时，设 `"net_content": []` 且省略 `core.serving_size`，填 `"basis": {"value": "1", "unit": "serving"}`（自动编译为 `normalized.basis: "1serving"`，不混入百克营养筛选）；官方公布杯量/克重（如 `470ml`）时填入 `core.serving_size`，系统自动同时编译 `100ml` 与整杯 `per_unit`。
+- **配料、致敏原与来源标记**：官方未披露完整配料表时设 `"ingredients_text": []`；若官方发布致敏原表，如实填入 `core.allergens_declared` 与 `attributes.allergens_raw_text`；禁填营销 `claims_text`；未经品牌方书面授权时 `provenance` 必须标 `"maintainer"`（严禁伪标 `"brand_owner"`）。
+
 ---
 
 ## 四、常见校验与审计诊断码速查表

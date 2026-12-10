@@ -1,0 +1,24 @@
+{
+  "jurisdiction": "INTL",
+  "profiles": {
+    "INTL/CHAIN-MENU": {
+      "title": "Standardized Chain Restaurant & Beverage Official Nutrition Disclosure",
+      "mandatory_nutrients": ["energy"],
+      "default_energy_unit": "kcal",
+      "default_basis": ["serving", "100g", "100ml"],
+      "carbohydrate_basis": "carbs_total",
+      "sodium_or_salt": "sodium",
+      "kj_per_kcal": "4.184",
+      "salt_per_sodium_ratio": "2.5",
+      "ingredients_grammar": {
+        "prefixes": ["Ingredients:", "INGREDIENTS:", "配料：", "配料:", "配料表：", "配料表:", "原料："],
+        "top_level_delimiters": [",", ";", "、", "，", "；"],
+        "open_brackets": ["(", "（", "[", "【", "{"],
+        "close_brackets": [")", "）", "]", "】", "}"],
+        "trailing_punctuation": [".", "。"],
+        "additive_slash_split": null
+      },
+      "registries": []
+    }
+  }
+}
